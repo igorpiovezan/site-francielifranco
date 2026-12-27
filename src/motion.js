@@ -11,7 +11,7 @@
     reduce = false;
     fine = false;
   }
-  setupTileFolds(reduce);
+  // Logo rows stay expanded: small and moderate sets are shown in full.
   if (reduce) return;
 
   var hero = document.querySelector(".hero");

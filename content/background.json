@@ -29,6 +29,20 @@
       }
     },
     {
+      "org": "Univali",
+      "logos": [
+        "univali"
+      ],
+      "degree": {
+        "en": "International Business / Foreign Trade",
+        "pt-BR": "International Business / Comércio Exterior"
+      },
+      "when": {
+        "en": "Feb 2010 to Feb 2013",
+        "pt-BR": "fev 2010 a fev 2013"
+      }
+    },
+    {
       "org": "Universidade Federal de Santa Catarina (UFSC)",
       "logos": [
         "ufsc"
@@ -54,6 +68,19 @@
       "when": {
         "en": "Apr 2015 to Jun 2015",
         "pt-BR": "abr 2015 a jun 2015"
+      }
+    },
+    {
+      "org": "Interferência Informática",
+      "logos": [],
+      "monogram": "II",
+      "degree": {
+        "en": "Technical High School",
+        "pt-BR": "Ensino Técnico"
+      },
+      "when": {
+        "en": "Jan 2005 to Dec 2007",
+        "pt-BR": "jan 2005 a dez 2007"
       }
     }
   ],
@@ -104,190 +131,417 @@
   "skills": [
     {
       "group": {
-        "en": "Customer service and relationships",
-        "pt-BR": "Atendimento e relacionamento"
+        "en": "International Trade and Export",
+        "pt-BR": "Comércio Exterior e Exportação"
+      },
+      "items": {
+        "en": [
+          "International trade",
+          "foreign trade",
+          "export",
+          "import",
+          "multi-origin export (China, India and Brazil)",
+          "multi-brand export",
+          "international markets (United States, North America, Latin America, Europe, Asia and Oceania)",
+          "overseas markets",
+          "Incoterms (FOB, CIF, CFR, EXW)",
+          "order-to-cash",
+          "order to delivery",
+          "business development",
+          "negotiation",
+          "sales",
+          "international sales",
+          "supplier relationship management",
+          "financial support",
+          "ceramic tiles",
+          "porcelain tiles"
+        ],
+        "pt-BR": [
+          "Comércio exterior",
+          "exportação",
+          "importação",
+          "exportação multiorigem (China, Índia e Brasil)",
+          "exportação multimarca",
+          "mercados internacionais (Estados Unidos, América do Norte, América Latina, Europa, Ásia e Oceania)",
+          "mercados overseas",
+          "Incoterms (FOB, CIF, CFR, EXW)",
+          "order-to-cash",
+          "do pedido à entrega",
+          "desenvolvimento de negócios",
+          "negociação",
+          "vendas",
+          "vendas internacionais",
+          "relacionamento com fornecedores",
+          "suporte financeiro",
+          "revestimentos cerâmicos",
+          "porcelanato"
+        ]
+      }
+    },
+    {
+      "group": {
+        "en": "Customer Service and Key Account Management",
+        "pt-BR": "Atendimento ao Cliente e Key Account Management"
       },
       "items": {
         "en": [
           "Customer service",
           "Customer Success",
+          "customer experience",
+          "after-sales service",
+          "client relationship management",
+          "account management",
           "Key Account Management",
-          "Key account focal point",
-          "B2B and B2C client relationships",
-          "International client service",
-          "Negotiation",
-          "Business development",
-          "Sales"
+          "key account focal point",
+          "B2B customer service",
+          "B2C customer service",
+          "international client service",
+          "client communication",
+          "US Retail",
+          "trilingual service (Portuguese, English and Spanish)"
         ],
         "pt-BR": [
           "Atendimento ao cliente",
           "Customer Service",
           "Customer Success",
+          "experiência do cliente",
+          "pós-venda",
+          "relacionamento com clientes",
+          "gestão de contas",
           "Key Account Management",
-          "Focal point de grandes contas",
-          "Relacionamento com clientes B2B e B2C",
-          "Atendimento a clientes internacionais",
-          "Negociação",
-          "Desenvolvimento de negócios",
-          "Vendas"
+          "focal point de grandes contas",
+          "atendimento B2B",
+          "atendimento B2C",
+          "atendimento a clientes internacionais",
+          "comunicação com clientes",
+          "varejo dos EUA (US Retail)",
+          "atendimento trilíngue (português, inglês e espanhol)"
         ]
       }
     },
     {
       "group": {
-        "en": "International trade and logistics",
-        "pt-BR": "Comércio exterior e logística"
+        "en": "Private Label and Product Management",
+        "pt-BR": "Private Label e Gestão de Produto"
       },
       "items": {
         "en": [
-          "Foreign trade",
-          "Export",
-          "Import",
+          "Private label",
+          "brand management",
+          "product development",
+          "product specifications",
+          "portfolio management",
+          "packaging management",
+          "production planning and scheduling",
+          "samples",
+          "cross-functional teams"
+        ],
+        "pt-BR": [
+          "Private label",
+          "gestão de marca",
+          "desenvolvimento de produtos",
+          "especificações de produtos",
+          "gestão de portfólio",
+          "gestão de embalagens",
+          "planejamento e agenda de produção",
+          "amostras",
+          "equipes multifuncionais (cross-functional)"
+        ]
+      }
+    },
+    {
+      "group": {
+        "en": "Ocean and Multimodal Logistics",
+        "pt-BR": "Logística Marítima e Multimodal"
+      },
+      "items": {
+        "en": [
+          "Logistics",
+          "international logistics",
+          "ocean shipping",
+          "ocean freight",
+          "freight closing",
+          "ocean booking",
+          "cabotage",
+          "supply chain",
+          "FCL",
+          "LCL",
+          "dry cargo",
+          "refrigerated (reefer) cargo",
+          "special cargo (project and out of gauge)",
+          "dangerous goods (IMO)",
+          "container tracking (track and trace)",
+          "ETAs",
+          "visits to ports, ships and bonded warehouses"
+        ],
+        "pt-BR": [
+          "Logística",
+          "logística internacional",
+          "transporte marítimo",
+          "frete marítimo",
+          "fechamento de fretes",
+          "booking marítimo",
+          "cabotagem",
+          "cadeia de suprimentos (supply chain)",
+          "FCL",
+          "LCL",
+          "carga seca (dry)",
+          "carga refrigerada (reefer)",
+          "carga especial (projeto e fora de padrão)",
+          "carga perigosa (IMO)",
+          "rastreamento de contêineres (track and trace)",
+          "ETAs",
+          "visitas a portos, navios e recintos alfandegados"
+        ]
+      }
+    },
+    {
+      "group": {
+        "en": "Customs Documentation and Compliance",
+        "pt-BR": "Documentação Aduaneira e Compliance"
+      },
+      "items": {
+        "en": [
           "Export documentation",
-          "International logistics",
-          "Ocean shipping",
-          "Ocean freight",
-          "Cabotage",
-          "Private label",
-          "US retail",
-          "Ceramic tiles",
-          "Document compliance",
-          "Incoterms (FOB, CIF, CFR, EXW)",
-          "Commercial invoice",
-          "Packing list",
-          "Certificate of origin",
-          "Order-to-cash"
+          "foreign trade documentation",
+          "customs documentation",
+          "customs clearance",
+          "document compliance",
+          "commercial invoice",
+          "packing list",
+          "certificate of origin",
+          "Bill of Lading (B/L)",
+          "VGM",
+          "EDI",
+          "Siscomex",
+          "Siscomex Portal Único",
+          "DU-E"
         ],
         "pt-BR": [
-          "Comércio exterior",
-          "Exportação",
-          "Importação",
           "Documentação de exportação",
-          "Logística internacional",
-          "Transporte marítimo",
-          "Frete marítimo",
-          "Cabotagem",
-          "Private label",
-          "Revestimentos cerâmicos",
-          "Conformidade documental",
-          "Incoterms (FOB, CIF, CFR, EXW)",
-          "Fatura comercial",
-          "Packing list",
-          "Certificado de origem",
-          "Order-to-cash"
-        ]
-      }
-    },
-    {
-      "group": {
-        "en": "Management",
-        "pt-BR": "Gestão"
-      },
-      "items": {
-        "en": [
-          "Operations management",
-          "Team and process leadership support",
-          "Cross-functional collaboration",
-          "Supply chain",
-          "Packaging management",
-          "Production planning",
-          "Administrative management",
-          "Organizational leadership"
-        ],
-        "pt-BR": [
-          "Gestão operacional",
-          "Apoio à liderança de equipes e processos",
-          "Equipes multifuncionais (cross-functional)",
-          "Cadeia de suprimentos (supply chain)",
-          "Gestão de embalagens",
-          "Planejamento de produção",
-          "Gestão administrativa",
-          "Liderança organizacional"
-        ]
-      }
-    },
-    {
-      "group": {
-        "en": "CRM and customer service",
-        "pt-BR": "CRM e atendimento"
-      },
-      "items": {
-        "en": [
-          "Salesforce (Service Cloud, Sales Cloud and CRM)"
-        ],
-        "pt-BR": [
-          "Salesforce (Service Cloud, Sales Cloud e CRM)"
-        ]
-      }
-    },
-    {
-      "group": {
-        "en": "Trade systems and documentation",
-        "pt-BR": "Sistemas e documentação de comex"
-      },
-      "items": {
-        "en": [
-          "Order management and export ERP",
-          "Mais Trading ERP",
-          "Portal Único Siscomex",
-          "DU-E",
-          "Siscomex",
+          "documentação de comércio exterior",
+          "documentação aduaneira",
+          "desembaraço aduaneiro",
+          "conformidade documental",
+          "fatura comercial (Commercial Invoice)",
+          "packing list",
+          "certificado de origem",
           "Bill of Lading (B/L)",
           "VGM",
-          "EDI"
-        ],
-        "pt-BR": [
-          "ERP de gestão de pedidos e exportação",
-          "ERP Mais Trading",
-          "Portal Único Siscomex",
-          "DU-E",
+          "EDI",
           "Siscomex",
-          "Bill of Lading (B/L)",
-          "VGM",
-          "EDI"
+          "Portal Único Siscomex",
+          "DU-E"
         ]
       }
     },
     {
       "group": {
-        "en": "Digital logistics and data",
-        "pt-BR": "Logística digital e dados"
+        "en": "Management and Operations",
+        "pt-BR": "Gestão e Operações"
       },
       "items": {
         "en": [
-          "Digital ocean booking platforms",
-          "Container tracking (track and trace)",
-          "ETAs",
-          "BI dashboards",
-          "KPIs, SLAs and OTIF"
+          "Order management",
+          "operations management",
+          "team and process leadership support",
+          "operational efficiency",
+          "administrative management",
+          "multi-unit management",
+          "organizational leadership",
+          "teaching and training"
         ],
         "pt-BR": [
-          "Plataformas digitais de booking marítimo",
-          "Rastreamento de contêineres (track and trace)",
-          "ETAs",
-          "Painéis e dashboards de BI",
-          "KPIs, SLAs e OTIF"
+          "Gestão de pedidos",
+          "gestão operacional",
+          "apoio à liderança de equipes e processos",
+          "eficiência operacional",
+          "gestão administrativa",
+          "gestão multiunidade",
+          "liderança organizacional",
+          "ensino e treinamento"
         ]
       }
     },
     {
       "group": {
-        "en": "Productivity",
-        "pt-BR": "Produtividade"
+        "en": "Systems, ERP, CRM and Digital Tools",
+        "pt-BR": "Sistemas, ERP, CRM e Ferramentas Digitais"
       },
       "items": {
         "en": [
+          "Salesforce",
+          "Salesforce Service Cloud",
+          "Salesforce Sales Cloud",
+          "CRM",
+          "ERP",
+          "order management and export ERP",
+          "Mais Trading ERP (cloud platform)",
+          "digital ocean booking platforms",
+          "Business Intelligence (BI)",
+          "dashboards",
+          "KPIs",
+          "SLAs",
+          "OTIF",
           "Microsoft Excel",
-          "Outlook",
+          "Microsoft Outlook",
           "Microsoft Office",
-          "Artificial Intelligence tools"
+          "Artificial Intelligence (AI) tools"
         ],
         "pt-BR": [
+          "Salesforce",
+          "Salesforce Service Cloud",
+          "Salesforce Sales Cloud",
+          "CRM",
+          "ERP",
+          "ERP de gestão de pedidos e exportação",
+          "ERP Mais Trading (plataforma cloud)",
+          "plataformas digitais de booking marítimo",
+          "Business Intelligence (BI)",
+          "dashboards",
+          "KPIs",
+          "SLAs",
+          "OTIF",
           "Microsoft Excel",
-          "Outlook",
+          "Microsoft Outlook",
           "Pacote Office",
-          "Ferramentas de Inteligência Artificial"
+          "ferramentas de Inteligência Artificial (IA)"
         ]
+      }
+    }
+  ],
+  "technologies": [
+    {
+      "logo": "salesforce",
+      "name": {
+        "en": "Salesforce",
+        "pt-BR": "Salesforce"
+      }
+    },
+    {
+      "logo": "salesforce",
+      "name": {
+        "en": "Salesforce Service Cloud",
+        "pt-BR": "Salesforce Service Cloud"
+      }
+    },
+    {
+      "logo": "salesforce",
+      "name": {
+        "en": "Salesforce Sales Cloud",
+        "pt-BR": "Salesforce Sales Cloud"
+      }
+    },
+    {
+      "logo": "salesforce",
+      "name": {
+        "en": "CRM",
+        "pt-BR": "CRM"
+      }
+    },
+    {
+      "logo": "excel",
+      "name": {
+        "en": "Microsoft Excel",
+        "pt-BR": "Microsoft Excel"
+      }
+    },
+    {
+      "logo": "outlook",
+      "name": {
+        "en": "Microsoft Outlook",
+        "pt-BR": "Microsoft Outlook"
+      }
+    },
+    {
+      "logo": "office",
+      "name": {
+        "en": "Microsoft Office",
+        "pt-BR": "Pacote Office"
+      }
+    },
+    {
+      "logo": "mais-trading",
+      "name": {
+        "en": "Mais Trading ERP (cloud platform)",
+        "pt-BR": "ERP Mais Trading (plataforma cloud)"
+      }
+    },
+    {
+      "logo": "icon-erp",
+      "name": {
+        "en": "ERP, order management and export ERP",
+        "pt-BR": "ERP, ERP de gestão de pedidos e exportação"
+      }
+    },
+    {
+      "logo": "icon-siscomex",
+      "name": {
+        "en": "Siscomex",
+        "pt-BR": "Siscomex"
+      }
+    },
+    {
+      "logo": "icon-siscomex",
+      "name": {
+        "en": "Siscomex Portal Único",
+        "pt-BR": "Portal Único Siscomex"
+      }
+    },
+    {
+      "logo": "icon-document",
+      "name": {
+        "en": "DU-E",
+        "pt-BR": "DU-E"
+      }
+    },
+    {
+      "logo": "icon-document",
+      "name": {
+        "en": "Bill of Lading (B/L)",
+        "pt-BR": "Bill of Lading (B/L)"
+      }
+    },
+    {
+      "logo": "icon-document",
+      "name": {
+        "en": "VGM",
+        "pt-BR": "VGM"
+      }
+    },
+    {
+      "logo": "icon-edi",
+      "name": {
+        "en": "EDI",
+        "pt-BR": "EDI"
+      }
+    },
+    {
+      "logo": "icon-booking",
+      "name": {
+        "en": "Digital ocean booking platforms",
+        "pt-BR": "Plataformas digitais de booking marítimo"
+      }
+    },
+    {
+      "logo": "icon-tracking",
+      "name": {
+        "en": "Container tracking (track and trace)",
+        "pt-BR": "Rastreamento de contêineres (track and trace)"
+      }
+    },
+    {
+      "logo": "icon-bi",
+      "name": {
+        "en": "Business Intelligence (BI), dashboards",
+        "pt-BR": "Business Intelligence (BI), dashboards"
+      }
+    },
+    {
+      "logo": "icon-ai",
+      "name": {
+        "en": "Artificial Intelligence (AI) tools",
+        "pt-BR": "Ferramentas de Inteligência Artificial (IA)"
       }
     }
   ]

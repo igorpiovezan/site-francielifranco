@@ -43,6 +43,19 @@ LOGOS = {
     "estacio": ("logos/estacio.svg", "light", "Estácio"),
     "ufsc": ("logos/ufsc.png", "dark", "UFSC"),
     "ace": ("logos/ace.png", "dark", "ACE English Malta"),
+    "univali": ("logos/univali.svg", "light", "Univali"),
+    "salesforce": ("logos/tech/salesforce.svg", "light", "Salesforce"),
+    "excel": ("logos/tech/microsoft-excel.svg", "light", "Microsoft Excel"),
+    "outlook": ("logos/tech/microsoft-outlook.svg", "light", "Microsoft Outlook"),
+    "office": ("logos/tech/microsoft-office.svg", "light", "Microsoft Office"),
+    "icon-erp": ("logos/tech/icon-erp.svg", "light", "ERP"),
+    "icon-siscomex": ("logos/tech/icon-siscomex.svg", "light", "Siscomex"),
+    "icon-document": ("logos/tech/icon-document.svg", "light", "Document"),
+    "icon-edi": ("logos/tech/icon-edi.svg", "light", "EDI"),
+    "icon-booking": ("logos/tech/icon-booking.svg", "light", "Booking"),
+    "icon-tracking": ("logos/tech/icon-tracking.svg", "light", "Tracking"),
+    "icon-bi": ("logos/tech/icon-bi.svg", "light", "BI"),
+    "icon-ai": ("logos/tech/icon-ai.svg", "light", "AI"),
     "linkedin": ("logos/linkedin.svg", "light", "LinkedIn"),
 }
 
@@ -54,9 +67,9 @@ CVS = [
 UI = {
     "en": {
         "skip": "Skip to content", "navAbout": "About", "navPillars": "Focus", "navExperience": "Experience",
-        "navProject": "Project", "navSkills": "Skills", "navBackground": "Background", "navContact": "Contact",
+        "navProject": "Projects", "navSkills": "Skills", "navBackground": "Background", "navContact": "Contact",
         "langName": "English", "switchTo": "Português", "aboutTitle": "About", "pillarsTitle": "Focus",
-        "experienceTitle": "Experience", "projectTitle": "Project", "skillsTitle": "Skills and tools",
+        "experienceTitle": "Experience", "projectTitle": "Projects", "skillsTitle": "Skills and tools", "techTitle": "Technologies and systems",
         "backgroundTitle": "Background", "education": "Education", "languages": "Languages",
         "contactTitle": "Contact", "cvEn": "Download CV (English)", "cvPt": "Baixar CV (Português)",
         "replay": "Replay entrance", "privacy": "Privacy",
@@ -75,9 +88,9 @@ UI = {
     },
     "pt-BR": {
         "skip": "Ir para o conteúdo", "navAbout": "Sobre", "navPillars": "Foco", "navExperience": "Experiência",
-        "navProject": "Projeto", "navSkills": "Competências", "navBackground": "Formação", "navContact": "Contato",
+        "navProject": "Projetos", "navSkills": "Competências", "navBackground": "Formação", "navContact": "Contato",
         "langName": "Português", "switchTo": "English", "aboutTitle": "Sobre", "pillarsTitle": "Foco",
-        "experienceTitle": "Experiência", "projectTitle": "Projeto", "skillsTitle": "Competências e ferramentas",
+        "experienceTitle": "Experiência", "projectTitle": "Projetos", "skillsTitle": "Competências e ferramentas", "techTitle": "Tecnologias e sistemas",
         "backgroundTitle": "Formação", "education": "Formação", "languages": "Idiomas",
         "contactTitle": "Contato", "cvEn": "Download CV (English)", "cvPt": "Baixar CV (Português)",
         "replay": "Repetir entrada", "privacy": "Privacidade",
@@ -171,6 +184,20 @@ EXTRA_CSS = """
   .nameplate-frame { aspect-ratio: auto; padding: 1.6rem 1.2rem; }
   .nameplate { max-width: 22rem; }
 }
+
+.project-card { padding: 1.4rem 0; border-top: 1px solid rgba(226, 181, 106, 0.22); }
+.project-card:first-of-type { border-top: 0; padding-top: 0.4rem; }
+.project-card h3 { margin: 0.7rem 0 0.25rem; }
+.tech-title { margin: 0.4rem 0 0.8rem; }
+.tech-marks { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 0 0 1.4rem; }
+.tech-marks .logo-chip {
+  width: 7.4rem; min-height: 6.4rem; padding: 0.7rem 0.45rem 0.55rem;
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem;
+  background: #fff; border-radius: 0.45rem;
+}
+.tech-marks .logo-chip .logo { max-height: 2.4rem; max-width: 5.6rem; width: auto; height: auto; object-fit: contain; }
+.tech-marks .mark-name { color: #1c2430; font-size: 0.72rem; line-height: 1.25; text-align: center; }
+.school .monogram { margin-bottom: 0.45rem; }
 """
 
 SCRIPT_RE = re.compile(r"<script([^>]*)>(.*?)</script>", re.S)
@@ -245,6 +272,13 @@ class Site:
             shutil.copyfile(ASSETS / cv["file"], adir / cv["name"])
             self.cvs.append({**cv, "href": "/assets/" + cv["name"]})
 
+    def tech_chip(self, item: dict, lang: str) -> str:
+        logo = self.logos[item["logo"]]
+        name = t(item["name"], lang)
+        return (f'<span class="logo-chip"><img class="logo" src="{e(logo["src"])}" width="{logo["w"]}" '
+                f'height="{logo["h"]}" alt="" loading="lazy" decoding="async">'
+                f'<span class="mark-name">{e(name)}</span></span>')
+
     def logo_chip(self, logo_id: str, labeled: bool = False) -> str:
         logo = self.logos[logo_id]
         tone = " on-dark" if logo["chip"] == "dark" else ""
@@ -295,8 +329,10 @@ class Site:
             "alumniOf": [
                 {"@type": "CollegeOrUniversity", "name": "Fundação Getulio Vargas (FGV)"},
                 {"@type": "CollegeOrUniversity", "name": "Estácio"},
+                {"@type": "CollegeOrUniversity", "name": "Univali"},
                 {"@type": "CollegeOrUniversity", "name": "Universidade Federal de Santa Catarina (UFSC)"},
                 {"@type": "EducationalOrganization", "name": "ACE English Malta"},
+                {"@type": "EducationalOrganization", "name": "Interferência Informática"},
             ],
             "hasOccupation": [
                 {"@type": "Occupation", "name": t(r["title"], lang), "occupationLocation": {"@type": "Place", "name": t(c["location"], lang)}}
@@ -496,24 +532,33 @@ class Site:
                              f'{self.marks(c["logos"], c.get("monogram", ""))}'
                              f'<h3>{e(c["name"])}</h3><p>{e(t(c["span"], lang))}</p></div>' + "".join(roles) + "</article>")
         experience = f'<section id="experience"><div class="wrap">{self.h2("03", ui["experienceTitle"])}' + "".join(companies) + "</div></section>"
-        pr = self.exp["project"]
+        blocks = []
+        for pr in self.exp["projects"]:
+            steps = ""
+            if pr.get("steps"):
+                steps = '<ol class="steps">' + "".join(f"<li>{e(x)}</li>" for x in pr["steps"][lang]) + "</ol>"
+            blocks.append(
+                f'<article class="project-card">{self.marks(pr["logos"], pr.get("monogram", ""))}'
+                f'<h3>{e(t(pr["name"], lang))}</h3>'
+                f'<p class="muted">{e(t(pr["when"], lang))} · {e(t(pr["linked"], lang))}</p>'
+                f'<p class="lede reveal">{e(t(pr["text"], lang))}</p>{steps}</article>')
         project = (f'<section class="band" id="project"><div class="wrap">{self.h2("04", ui["projectTitle"])}'
-                   f'{self.marks(pr["logos"])}<h3>{e(t(pr["name"], lang))}</h3>'
-                   f'<p class="muted">{e(t(pr["when"], lang))} · {e(t(pr["linked"], lang))}</p>'
-                   f'<p class="lede reveal">{e(t(pr["text"], lang))}</p>'
-                   '<ol class="steps">' + "".join(f"<li>{e(x)}</li>" for x in pr["steps"][lang]) + "</ol></div></section>")
-        skills = (f'<section id="skills"><div class="wrap">{self.h2("05", ui["skillsTitle"])}' + "".join(
+                   + "".join(blocks) + "</div></section>")
+        tech = '<div class="tech-marks stack-logos" aria-label="' + e(ui["techTitle"]) + '">' + "".join(
+            self.tech_chip(x, lang) for x in self.bg["technologies"]) + "</div>"
+        skills = (f'<section id="skills"><div class="wrap">{self.h2("05", ui["skillsTitle"])}'
+                  f'<h3 class="tech-title">{e(ui["techTitle"])}</h3>{tech}' + "".join(
             f'<div class="skill-group"><h3>{e(t(g["group"], lang))}</h3><ul class="chips">'
             + "".join(f"<li>{e(x)}</li>" for x in g["items"][lang]) + "</ul></div>" for g in self.bg["skills"]) + "</div></section>")
         schools = "".join(
-            f'<article class="school">{self.marks(x["logos"])}<h4>{e(x["org"])}</h4><p>{e(t(x["degree"], lang))}</p>'
+            f'<article class="school">{self.marks(x["logos"], x.get("monogram", ""))}<h4>{e(x["org"])}</h4><p>{e(t(x["degree"], lang))}</p>'
             f'<p class="muted">{e(t(x["when"], lang))}</p></article>' for x in self.bg["education"])
         langs = '<ul class="lang-list">' + "".join(
             f'<li><strong>{e(t(x["name"], lang))}</strong>: {e(t(x["level"], lang))}'
             + (f'. {e(t(x["note"], lang))}.' if t(x["note"], lang) else "") + "</li>" for x in self.bg["languages"]) + "</ul>"
         background = (f'<section class="band" id="background"><div class="wrap">{self.h2("06", ui["backgroundTitle"])}'
                       f'<h3>{e(ui["education"])}</h3>{schools}<h3>{e(ui["languages"])}</h3>{langs}</div></section>')
-        orgs = ["mais-trading", "portobello", "portobello-america", "pointer", "floor-decor", "hamburg-sud", "maersk", "alianca", "fgv", "estacio", "ufsc", "ace"]
+        orgs = ["mais-trading", "portobello", "portobello-america", "pointer", "floor-decor", "hamburg-sud", "maersk", "alianca", "fgv", "estacio", "univali", "ufsc", "ace"]
         contact = (f'<section id="contact"><div class="wrap">{self.h2("07", ui["contactTitle"])}'
                    '<ul class="contact-list">'
                    f'<li>{e(t(p["location"], lang))}</li>'
@@ -602,9 +647,14 @@ class Site:
                     L.append("")
                     L += [f"- {b}" for b in r["bullets"]["en"]]
                     L.append("")
-            pr = self.exp["project"]
-            L += ["## Project", "", f"### {pr['name']['en']}", "", f"{pr['when']['en']}. {pr['linked']['en']}.", "", pr["text"]["en"], "",
-                  "Lifecycle steps: " + ", ".join(pr["steps"]["en"]) + ".", ""]
+            L += ["## Projects", ""]
+            for pr in self.exp["projects"]:
+                L += [f"### {pr['name']['en']}", "", f"{pr['when']['en']}. {pr['linked']['en']}.", "", pr["text"]["en"], ""]
+                if pr.get("steps"):
+                    L += ["Lifecycle steps: " + ", ".join(pr["steps"]["en"]) + ".", ""]
+            L += ["## Technologies and systems", ""]
+            L += [f"- {x['name']['en']}" for x in self.bg["technologies"]]
+            L.append("")
             L += ["## Education", ""]
             L += [f"- {x['org']}: {x['degree']['en']} ({x['when']['en']})" for x in self.bg["education"]]
             L += ["", "## Languages", ""]
@@ -616,7 +666,11 @@ class Site:
                 for r in c["roles"]:
                     L.append(f"- {c['name']}: {r['title']['pt-BR']} ({r['when']['pt-BR']})")
             L.append("")
-        L += ["## Education and languages", ""]
+        L += ["## Projects", ""]
+        L += [f"- {pr['name']['en']} ({pr['when']['en']})" for pr in self.exp["projects"]]
+        L += ["", "## Technologies and systems", ""]
+        L += ["- " + ", ".join(x["name"]["en"] for x in self.bg["technologies"])]
+        L += ["", "## Education and languages", ""]
         L += [f"- {x['org']}: {x['degree']['en']} ({x['when']['en']})" for x in self.bg["education"]]
         L += [f"- {x['name']['en']}: {x['level']['en']}" for x in self.bg["languages"]]
         L += ["", "## Pages", "", f"- [Home]({h}/)", f"- [Home in Portuguese]({h}/pt-br/)", f"- [Privacy]({h}/privacy/)",

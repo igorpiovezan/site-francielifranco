@@ -159,6 +159,7 @@ EXTRA_CSS = """
 .skill-group h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
 .steps { display: flex; flex-wrap: wrap; gap: 0.45rem; padding: 0; margin: 1rem 0 0; list-style: none; counter-reset: step; }
 .steps li { counter-increment: step; border: 1px solid rgba(226, 181, 106, 0.45); border-radius: 999px; padding: 0.3rem 0.8rem; background: rgba(246, 241, 231, 0.06); color: #f6f1e7; font-size: 0.92rem; }
+@media (min-width: 760px) { .consent p#fran-consent-title { grid-area: title; } }
 .steps li::before { content: counter(step) ". "; color: var(--brass); font-weight: 600; }
 .lang-list { list-style: none; padding: 0; margin: 0.6rem 0 0; display: grid; gap: 0.5rem; }
 .contact-list { list-style: none; padding: 0; margin: 0.6rem 0 0; display: grid; gap: 0.4rem; }

@@ -59,6 +59,72 @@ LOGOS = {
     "linkedin": ("logos/linkedin.svg", "light", "LinkedIn"),
 }
 
+SHOW_COMPANIES = [
+    {"logo": "mais-trading", "label": {"en": "Mais Trading", "pt-BR": "Mais Trading"}},
+    {"logo": "portobello", "label": {"en": "Portobello Grupo", "pt-BR": "Portobello Grupo"}},
+    {"logo": "portobello", "label": {"en": "Cerâmica Portobello", "pt-BR": "Cerâmica Portobello"}},
+    {"logo": "portobello-america", "label": {"en": "Portobello América", "pt-BR": "Portobello América"}},
+    {"logo": "pointer", "label": {"en": "Pointer", "pt-BR": "Pointer"}},
+    {"logo": "hamburg-sud", "label": {"en": "Hamburg Süd", "pt-BR": "Hamburg Süd"}},
+    {"logo": "maersk", "label": {"en": "Maersk", "pt-BR": "Maersk"}},
+    {"logo": "alianca", "label": {"en": "Aliança Navegação e Logística", "pt-BR": "Aliança Navegação e Logística"}},
+    {"mono": "IT", "label": {"en": "Interferência Treinamento", "pt-BR": "Interferência Treinamento"}},
+]
+SHOW_CLIENTS = [
+    {"logo": "floor-decor", "label": {"en": "Floor & Decor", "pt-BR": "Floor & Decor"}},
+]
+SHOW_EDU = [
+    {"logo": "fgv", "label": {"en": "FGV", "pt-BR": "FGV"}},
+    {"logo": "estacio", "label": {"en": "Estácio", "pt-BR": "Estácio"}},
+    {"logo": "univali", "label": {"en": "Univali", "pt-BR": "Univali"}},
+    {"logo": "ufsc", "label": {"en": "UFSC", "pt-BR": "UFSC"}},
+    {"logo": "ace", "label": {"en": "ACE English Malta", "pt-BR": "ACE English Malta"}},
+    {"mono": "II", "label": {"en": "Interferência Informática", "pt-BR": "Interferência Informática"}},
+]
+
+SKILL_LOGOS = [
+    {"keys": ["salesforce", "crm"], "logo": "salesforce"},
+    {"keys": ["mais trading erp", "erp mais trading"], "logo": "mais-trading"},
+    {"keys": ["erp"], "logo": "icon-erp"},
+    {"keys": ["siscomex"], "logo": "icon-siscomex"},
+    {"keys": ["du-e", "bill of lading", "b/l", "vgm"], "logo": "icon-document"},
+    {"keys": ["edi"], "logo": "icon-edi"},
+    {"keys": ["booking"], "logo": "icon-booking"},
+    {"keys": ["track and trace", "rastreamento de contêineres", "container tracking"], "logo": "icon-tracking"},
+    {"keys": ["business intelligence", "(bi)", "dashboards", "painéis"], "logo": "icon-bi"},
+    {"keys": ["excel"], "logo": "excel"},
+    {"keys": ["outlook"], "logo": "outlook"},
+    {"keys": ["microsoft office", "pacote office"], "logo": "office"},
+    {"keys": ["artificial intelligence", "inteligência artificial"], "logo": "icon-ai"},
+]
+
+MENTION_RULES = [
+    {"keys": ["Mais Trading"], "logo": "mais-trading", "label": {"en": "Mais Trading", "pt-BR": "Mais Trading"}},
+    {"keys": ["Cerâmica Portobello", "Portobello Grupo", "Portobello unit", "unidade Portobello"], "logo": "portobello", "label": {"en": "Portobello", "pt-BR": "Portobello"}},
+    {"keys": ["Portobello América", "Portobello America"], "logo": "portobello-america", "label": {"en": "Portobello América", "pt-BR": "Portobello América"}},
+    {"keys": ["Pointer"], "logo": "pointer", "label": {"en": "Pointer", "pt-BR": "Pointer"}},
+    {"keys": ["Floor & Decor"], "logo": "floor-decor", "label": {"en": "Floor & Decor", "pt-BR": "Floor & Decor"}},
+    {"keys": ["Hamburg Süd"], "logo": "hamburg-sud", "label": {"en": "Hamburg Süd", "pt-BR": "Hamburg Süd"}},
+    {"keys": ["Maersk"], "logo": "maersk", "label": {"en": "Maersk", "pt-BR": "Maersk"}},
+    {"keys": ["Aliança"], "logo": "alianca", "label": {"en": "Aliança", "pt-BR": "Aliança"}},
+    {"keys": ["Interferência Treinamento"], "mono": "IT", "label": {"en": "Interferência Treinamento", "pt-BR": "Interferência Treinamento"}},
+    {"keys": ["Salesforce"], "logo": "salesforce", "label": {"en": "Salesforce", "pt-BR": "Salesforce"}},
+    {"keys": ["Mais Trading ERP", "ERP Mais Trading"], "logo": "mais-trading", "label": {"en": "Mais Trading ERP", "pt-BR": "ERP Mais Trading"}},
+    {"keys": ["ERP"], "logo": "icon-erp", "label": {"en": "ERP", "pt-BR": "ERP"}},
+    {"keys": ["Siscomex"], "logo": "icon-siscomex", "label": {"en": "Siscomex", "pt-BR": "Siscomex"}},
+    {"keys": ["DU-E"], "logo": "icon-document", "label": {"en": "DU-E", "pt-BR": "DU-E"}},
+    {"keys": ["Bill of Lading", "B/L"], "logo": "icon-document", "label": {"en": "Bill of Lading (B/L)", "pt-BR": "Bill of Lading (B/L)"}},
+    {"keys": ["VGM"], "logo": "icon-document", "label": {"en": "VGM", "pt-BR": "VGM"}},
+    {"keys": ["EDI"], "logo": "icon-edi", "label": {"en": "EDI", "pt-BR": "EDI"}},
+    {"keys": ["booking"], "logo": "icon-booking", "label": {"en": "Ocean booking", "pt-BR": "Booking marítimo"}},
+    {"keys": ["track and trace", "rastreamento de contêineres", "container tracking"], "logo": "icon-tracking", "label": {"en": "Container tracking", "pt-BR": "Rastreamento de contêineres"}},
+    {"keys": ["BI"], "logo": "icon-bi", "label": {"en": "BI", "pt-BR": "BI"}},
+    {"keys": ["Excel"], "logo": "excel", "label": {"en": "Microsoft Excel", "pt-BR": "Microsoft Excel"}},
+    {"keys": ["Outlook"], "logo": "outlook", "label": {"en": "Microsoft Outlook", "pt-BR": "Microsoft Outlook"}},
+    {"keys": ["Microsoft Office", "Pacote Office"], "logo": "office", "label": {"en": "Microsoft Office", "pt-BR": "Pacote Office"}},
+    {"keys": ["Artificial Intelligence", "Inteligência Artificial"], "logo": "icon-ai", "label": {"en": "AI tools", "pt-BR": "Ferramentas de IA"}},
+]
+
 CVS = [
     {"file": "cv/francieli-rosa-franco-cv-en.pdf", "name": "francieli-rosa-franco-cv-en.pdf", "lang": "en"},
     {"file": "cv/francieli-rosa-franco-cv-pt-br.pdf", "name": "francieli-rosa-franco-cv-pt-br.pdf", "lang": "pt-BR"},
@@ -69,7 +135,7 @@ UI = {
         "skip": "Skip to content", "navAbout": "About", "navPillars": "Focus", "navExperience": "Experience",
         "navProject": "Projects", "navSkills": "Skills", "navBackground": "Background", "navContact": "Contact",
         "langName": "English", "switchTo": "Português", "aboutTitle": "About", "pillarsTitle": "Focus",
-        "experienceTitle": "Experience", "projectTitle": "Projects", "skillsTitle": "Skills and tools", "techTitle": "Technologies and systems",
+        "experienceTitle": "Experience", "projectTitle": "Projects", "skillsTitle": "Skills and tools", "techTitle": "Technologies and systems", "logosTitle": "Logos", "companiesTitle": "Companies and brands", "clientsTitle": "Major clients",
         "backgroundTitle": "Background", "education": "Education", "languages": "Languages",
         "contactTitle": "Contact", "cvEn": "Download CV (English)", "cvPt": "Baixar CV (Português)",
         "replay": "Replay entrance", "privacy": "Privacy",
@@ -90,7 +156,7 @@ UI = {
         "skip": "Ir para o conteúdo", "navAbout": "Sobre", "navPillars": "Foco", "navExperience": "Experiência",
         "navProject": "Projetos", "navSkills": "Competências", "navBackground": "Formação", "navContact": "Contato",
         "langName": "Português", "switchTo": "English", "aboutTitle": "Sobre", "pillarsTitle": "Foco",
-        "experienceTitle": "Experiência", "projectTitle": "Projetos", "skillsTitle": "Competências e ferramentas", "techTitle": "Tecnologias e sistemas",
+        "experienceTitle": "Experiência", "projectTitle": "Projetos", "skillsTitle": "Competências e ferramentas", "techTitle": "Tecnologias e sistemas", "logosTitle": "Logos", "companiesTitle": "Empresas e marcas", "clientsTitle": "Principais clientes",
         "backgroundTitle": "Formação", "education": "Formação", "languages": "Idiomas",
         "contactTitle": "Contato", "cvEn": "Download CV (English)", "cvPt": "Baixar CV (Português)",
         "replay": "Repetir entrada", "privacy": "Privacidade",
@@ -198,6 +264,28 @@ EXTRA_CSS = """
 .tech-marks .logo-chip .logo { max-height: 2.4rem; max-width: 5.6rem; width: auto; height: auto; object-fit: contain; }
 .tech-marks .mark-name { color: #1c2430; font-size: 0.72rem; line-height: 1.25; text-align: center; }
 .school .monogram { margin-bottom: 0.45rem; }
+
+.logo-group { margin: 1.4rem 0 0; }
+.logo-group h3 { margin: 0 0 0.7rem; }
+.logo-showcase, .mention-marks { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: stretch; }
+.logo-showcase .logo-chip, .mention-marks .logo-chip {
+  width: 9.2rem; min-height: 6.6rem; padding: 0.7rem 0.5rem 0.55rem;
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem;
+  background: #fff; border-radius: 0.45rem;
+}
+.logo-showcase .logo-chip.on-dark, .mention-marks .logo-chip.on-dark { background: #10211e; }
+.logo-showcase .logo-chip.on-dark .mark-name, .mention-marks .logo-chip.on-dark .mark-name { color: #f6f1e7; }
+.logo-showcase .logo-chip .logo, .mention-marks .logo-chip .logo {
+  max-height: 3.1rem; max-width: 7.6rem; width: auto; height: auto; object-fit: contain;
+}
+.logo-showcase .mark-name, .mention-marks .mark-name { color: #1c2430; font-size: 0.74rem; line-height: 1.25; text-align: center; }
+.mention-marks { margin: 0.8rem 0 0; }
+.mention-marks .logo-chip { width: 7.6rem; min-height: 5.4rem; }
+.mention-marks .logo-chip .logo { max-height: 2.4rem; max-width: 6.2rem; }
+.mono-chip .monogram { margin: 0; }
+.school .logo-chip .logo, .org-marks .logo-chip .logo { max-height: 3.2rem; height: 3.2rem; }
+.chips li.has-logo { display: inline-flex; align-items: center; gap: 0.4rem; padding-left: 0.35rem; }
+.chips li.has-logo img { height: 1.15rem; width: auto; max-width: 1.7rem; object-fit: contain; background: #fff; border-radius: 0.2rem; }
 """
 
 SCRIPT_RE = re.compile(r"<script([^>]*)>(.*?)</script>", re.S)
@@ -279,18 +367,51 @@ class Site:
                 f'height="{logo["h"]}" alt="" loading="lazy" decoding="async">'
                 f'<span class="mark-name">{e(name)}</span></span>')
 
-    def logo_chip(self, logo_id: str, labeled: bool = False) -> str:
+    def logo_chip(self, logo_id: str, labeled: bool = False, label: str = "") -> str:
         logo = self.logos[logo_id]
         tone = " on-dark" if logo["chip"] == "dark" else ""
-        label = f'<span class="mark-name">{e(logo["name"])}</span>' if labeled else ""
+        text = label or logo["name"]
+        cap = f'<span class="mark-name">{e(text)}</span>' if labeled else ""
         return (f'<span class="logo-chip{tone}"><img class="logo" src="{e(logo["src"])}" width="{logo["w"]}" '
-                f'height="{logo["h"]}" alt="{e(logo["name"]) if labeled else ""}" loading="lazy" decoding="async">{label}</span>')
+                f'height="{logo["h"]}" alt="{e(text) if labeled else ""}" loading="lazy" decoding="async">{cap}</span>')
+
+    def mono_chip(self, mono: str, label: str = "") -> str:
+        cap = f'<span class="mark-name">{e(label)}</span>' if label else ""
+        kind = " is-labeled" if label else ""
+        return f'<span class="logo-chip mono-chip{kind}"><span class="monogram" aria-hidden="true">{e(mono)}</span>{cap}</span>'
 
     def marks(self, ids: list[str], monogram: str = "") -> str:
         chips = [self.logo_chip(i) for i in ids]
         if monogram:
             chips.append(f'<span class="monogram" aria-hidden="true">{e(monogram)}</span>')
         return f'<div class="org-marks">{"".join(chips)}</div>' if chips else ""
+
+    def skill_item(self, text: str, lang: str) -> str:
+        low = text.lower()
+        logo_id = None
+        for rule in SKILL_LOGOS:
+            if any(re.search(r"(?<!\w)" + re.escape(k) + r"(?!\w)", text, re.I) for k in rule["keys"]):
+                logo_id = rule["logo"]
+                break
+        if not logo_id:
+            return f"<li>{e(text)}</li>"
+        logo = self.logos[logo_id]
+        return (f'<li class="has-logo"><img class="logo" src="{e(logo["src"])}" width="{logo["w"]}" height="{logo["h"]}" '
+                f'alt="" loading="lazy" decoding="async"><span>{e(text)}</span></li>')
+
+    def mentioned(self, text: str, lang: str) -> str:
+        """Labeled logo chips for every verified company, client, school or system named in text."""
+        chips = []
+        for rule in MENTION_RULES:
+            if any(re.search(r"(?<!\w)" + re.escape(k) + r"(?!\w)", text, re.I) for k in rule["keys"]):
+                label = t(rule["label"], lang)
+                if rule.get("logo"):
+                    chips.append(self.logo_chip(rule["logo"], labeled=True, label=label))
+                else:
+                    chips.append(self.mono_chip(rule["mono"], label))
+        if not chips:
+            return ""
+        return '<div class="mention-marks">' + "".join(chips) + "</div>"
 
     def cv_links(self, lang: str) -> str:
         cvs = list(self.cvs)
@@ -527,7 +648,9 @@ class Site:
                 roles.append('<article class="role">'
                              f'<p class="when">{e(t(r["when"], lang))}<br>{e(t(c["location"], lang))}</p>'
                              f'<div><h4>{e(t(r["title"], lang))}</h4><ul>'
-                             + "".join(f"<li>{e(b)}</li>" for b in r["bullets"][lang]) + "</ul></div></article>")
+                             + "".join(f"<li>{e(b)}</li>" for b in r["bullets"][lang]) + "</ul>"
+                             + self.mentioned(c["name"] + " " + " ".join(r["bullets"][lang]), lang)
+                             + "</div></article>")
             companies.append('<article class="company"><div class="company-head">'
                              f'{self.marks(c["logos"], c.get("monogram", ""))}'
                              f'<h3>{e(c["name"])}</h3><p>{e(t(c["span"], lang))}</p></div>' + "".join(roles) + "</article>")
@@ -541,7 +664,8 @@ class Site:
                 f'<article class="project-card">{self.marks(pr["logos"], pr.get("monogram", ""))}'
                 f'<h3>{e(t(pr["name"], lang))}</h3>'
                 f'<p class="muted">{e(t(pr["when"], lang))} · {e(t(pr["linked"], lang))}</p>'
-                f'<p class="lede reveal">{e(t(pr["text"], lang))}</p>{steps}</article>')
+                f'<p class="lede reveal">{e(t(pr["text"], lang))}</p>{steps}'
+                f'{self.mentioned(t(pr["name"], lang) + " " + t(pr["text"], lang), lang)}</article>')
         project = (f'<section class="band" id="project"><div class="wrap">{self.h2("04", ui["projectTitle"])}'
                    + "".join(blocks) + "</div></section>")
         tech = '<div class="tech-marks stack-logos" aria-label="' + e(ui["techTitle"]) + '">' + "".join(
@@ -549,7 +673,7 @@ class Site:
         skills = (f'<section id="skills"><div class="wrap">{self.h2("05", ui["skillsTitle"])}'
                   f'<h3 class="tech-title">{e(ui["techTitle"])}</h3>{tech}' + "".join(
             f'<div class="skill-group"><h3>{e(t(g["group"], lang))}</h3><ul class="chips">'
-            + "".join(f"<li>{e(x)}</li>" for x in g["items"][lang]) + "</ul></div>" for g in self.bg["skills"]) + "</div></section>")
+            + "".join(self.skill_item(x, lang) for x in g["items"][lang]) + "</ul></div>" for g in self.bg["skills"]) + "</div></section>")
         schools = "".join(
             f'<article class="school">{self.marks(x["logos"], x.get("monogram", ""))}<h4>{e(x["org"])}</h4><p>{e(t(x["degree"], lang))}</p>'
             f'<p class="muted">{e(t(x["when"], lang))}</p></article>' for x in self.bg["education"])
@@ -558,8 +682,22 @@ class Site:
             + (f'. {e(t(x["note"], lang))}.' if t(x["note"], lang) else "") + "</li>" for x in self.bg["languages"]) + "</ul>"
         background = (f'<section class="band" id="background"><div class="wrap">{self.h2("06", ui["backgroundTitle"])}'
                       f'<h3>{e(ui["education"])}</h3>{schools}<h3>{e(ui["languages"])}</h3>{langs}</div></section>')
-        orgs = ["mais-trading", "portobello", "portobello-america", "pointer", "floor-decor", "hamburg-sud", "maersk", "alianca", "fgv", "estacio", "univali", "ufsc", "ace"]
-        contact = (f'<section id="contact"><div class="wrap">{self.h2("07", ui["contactTitle"])}'
+        def show_group(title: str, items: list) -> str:
+            chips = []
+            for item in items:
+                if item.get("logo"):
+                    chips.append(self.logo_chip(item["logo"], labeled=True, label=t(item["label"], lang)))
+                else:
+                    chips.append(self.mono_chip(item["mono"], t(item["label"], lang)))
+            return f'<div class="logo-group"><h3>{e(title)}</h3><div class="logo-showcase">' + "".join(chips) + "</div></div>"
+        showcase = (f'<section class="band" id="logos"><div class="wrap">{self.h2("07", ui["logosTitle"])}'
+                    + show_group(ui["companiesTitle"], SHOW_COMPANIES)
+                    + show_group(ui["clientsTitle"], SHOW_CLIENTS)
+                    + show_group(ui["education"], SHOW_EDU)
+                    + f'<div class="logo-group"><h3>{e(ui["techTitle"])}</h3><div class="tech-marks stack-logos">'
+                    + "".join(self.tech_chip(x, lang) for x in self.bg["technologies"])
+                    + "</div></div></div></section>")
+        contact = (f'<section id="contact"><div class="wrap">{self.h2("08", ui["contactTitle"])}'
                    '<ul class="contact-list">'
                    f'<li>{e(t(p["location"], lang))}</li>'
                    f'<li><a href="mailto:{e(s["email"])}">{e(s["email"])}</a></li>'
@@ -567,9 +705,8 @@ class Site:
                    f'<li><a href="{e(s["linkedin"])}" rel="noopener noreferrer">linkedin.com/in/franfp</a></li>'
                    "</ul>"
                    f'<p class="profile-links">{self.cv_links(lang)}</p>'
-                   '<div class="brand-row" aria-label="Organizations">' + "".join(self.logo_chip(o, labeled=False) for o in orgs) + "</div>"
                    "</div></section>")
-        return '<main id="content">' + hero + about + pillars + experience + project + skills + background + contact + "</main>"
+        return '<main id="content">' + hero + about + pillars + experience + project + skills + background + showcase + contact + "</main>"
 
     def privacy(self, lang: str) -> str:
         return (f'<main id="content"><section><div class="wrap"><h1>{e(UI[lang]["privacy"])}</h1>'

@@ -1,0 +1,294 @@
+{
+  "education": [
+    {
+      "org": "Fundação Getulio Vargas (FGV)",
+      "logos": [
+        "fgv"
+      ],
+      "degree": {
+        "en": "Executive MBA in Organizational Leadership and People Management",
+        "pt-BR": "Executive MBA em Liderança Organizacional e Gestão de Pessoas"
+      },
+      "when": {
+        "en": "May 2020 to Sep 2021",
+        "pt-BR": "mai 2020 a set 2021"
+      }
+    },
+    {
+      "org": "Estácio",
+      "logos": [
+        "estacio"
+      ],
+      "degree": {
+        "en": "Technology Degree in International Trade (Tecnólogo em Comércio Exterior)",
+        "pt-BR": "Tecnólogo em Comércio Exterior"
+      },
+      "when": {
+        "en": "Mar 2015 to Sep 2017",
+        "pt-BR": "mar 2015 a set 2017"
+      }
+    },
+    {
+      "org": "Universidade Federal de Santa Catarina (UFSC)",
+      "logos": [
+        "ufsc"
+      ],
+      "degree": {
+        "en": "Spanish Language Course",
+        "pt-BR": "Curso de Língua Espanhola"
+      },
+      "when": {
+        "en": "Mar 2020 to Oct 2022",
+        "pt-BR": "mar 2020 a out 2022"
+      }
+    },
+    {
+      "org": "ACE English Malta",
+      "logos": [
+        "ace"
+      ],
+      "degree": {
+        "en": "International English immersion in Malta",
+        "pt-BR": "Intercâmbio de imersão em inglês em Malta"
+      },
+      "when": {
+        "en": "Apr 2015 to Jun 2015",
+        "pt-BR": "abr 2015 a jun 2015"
+      }
+    }
+  ],
+  "languages": [
+    {
+      "name": {
+        "en": "Portuguese",
+        "pt-BR": "Português"
+      },
+      "level": {
+        "en": "Native",
+        "pt-BR": "Nativo"
+      },
+      "note": {
+        "en": "",
+        "pt-BR": ""
+      }
+    },
+    {
+      "name": {
+        "en": "English",
+        "pt-BR": "Inglês"
+      },
+      "level": {
+        "en": "Advanced",
+        "pt-BR": "Avançado"
+      },
+      "note": {
+        "en": "ACE English Malta exchange (2015)",
+        "pt-BR": "Intercâmbio na ACE English Malta (2015)"
+      }
+    },
+    {
+      "name": {
+        "en": "Spanish",
+        "pt-BR": "Espanhol"
+      },
+      "level": {
+        "en": "Advanced",
+        "pt-BR": "Avançado"
+      },
+      "note": {
+        "en": "UFSC course (2020 to 2022)",
+        "pt-BR": "Curso na UFSC (2020 a 2022)"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "group": {
+        "en": "Customer service and relationships",
+        "pt-BR": "Atendimento e relacionamento"
+      },
+      "items": {
+        "en": [
+          "Customer service",
+          "Customer Success",
+          "Key Account Management",
+          "Key account focal point",
+          "B2B and B2C client relationships",
+          "International client service",
+          "Negotiation",
+          "Business development",
+          "Sales"
+        ],
+        "pt-BR": [
+          "Atendimento ao cliente",
+          "Customer Service",
+          "Customer Success",
+          "Key Account Management",
+          "Focal point de grandes contas",
+          "Relacionamento com clientes B2B e B2C",
+          "Atendimento a clientes internacionais",
+          "Negociação",
+          "Desenvolvimento de negócios",
+          "Vendas"
+        ]
+      }
+    },
+    {
+      "group": {
+        "en": "International trade and logistics",
+        "pt-BR": "Comércio exterior e logística"
+      },
+      "items": {
+        "en": [
+          "Foreign trade",
+          "Export",
+          "Import",
+          "Export documentation",
+          "International logistics",
+          "Ocean shipping",
+          "Ocean freight",
+          "Cabotage",
+          "Private label",
+          "US retail",
+          "Ceramic tiles",
+          "Document compliance",
+          "Incoterms (FOB, CIF, CFR, EXW)",
+          "Commercial invoice",
+          "Packing list",
+          "Certificate of origin",
+          "Order-to-cash"
+        ],
+        "pt-BR": [
+          "Comércio exterior",
+          "Exportação",
+          "Importação",
+          "Documentação de exportação",
+          "Logística internacional",
+          "Transporte marítimo",
+          "Frete marítimo",
+          "Cabotagem",
+          "Private label",
+          "Revestimentos cerâmicos",
+          "Conformidade documental",
+          "Incoterms (FOB, CIF, CFR, EXW)",
+          "Fatura comercial",
+          "Packing list",
+          "Certificado de origem",
+          "Order-to-cash"
+        ]
+      }
+    },
+    {
+      "group": {
+        "en": "Management",
+        "pt-BR": "Gestão"
+      },
+      "items": {
+        "en": [
+          "Operations management",
+          "Team and process leadership support",
+          "Cross-functional collaboration",
+          "Supply chain",
+          "Packaging management",
+          "Production planning",
+          "Administrative management",
+          "Organizational leadership"
+        ],
+        "pt-BR": [
+          "Gestão operacional",
+          "Apoio à liderança de equipes e processos",
+          "Equipes multifuncionais (cross-functional)",
+          "Cadeia de suprimentos (supply chain)",
+          "Gestão de embalagens",
+          "Planejamento de produção",
+          "Gestão administrativa",
+          "Liderança organizacional"
+        ]
+      }
+    },
+    {
+      "group": {
+        "en": "CRM and customer service",
+        "pt-BR": "CRM e atendimento"
+      },
+      "items": {
+        "en": [
+          "Salesforce (Service Cloud, Sales Cloud and CRM)"
+        ],
+        "pt-BR": [
+          "Salesforce (Service Cloud, Sales Cloud e CRM)"
+        ]
+      }
+    },
+    {
+      "group": {
+        "en": "Trade systems and documentation",
+        "pt-BR": "Sistemas e documentação de comex"
+      },
+      "items": {
+        "en": [
+          "Order management and export ERP",
+          "Mais Trading ERP",
+          "Portal Único Siscomex",
+          "DU-E",
+          "Siscomex",
+          "Bill of Lading (B/L)",
+          "VGM",
+          "EDI"
+        ],
+        "pt-BR": [
+          "ERP de gestão de pedidos e exportação",
+          "ERP Mais Trading",
+          "Portal Único Siscomex",
+          "DU-E",
+          "Siscomex",
+          "Bill of Lading (B/L)",
+          "VGM",
+          "EDI"
+        ]
+      }
+    },
+    {
+      "group": {
+        "en": "Digital logistics and data",
+        "pt-BR": "Logística digital e dados"
+      },
+      "items": {
+        "en": [
+          "Digital ocean booking platforms",
+          "Container tracking (track and trace)",
+          "ETAs",
+          "BI dashboards",
+          "KPIs, SLAs and OTIF"
+        ],
+        "pt-BR": [
+          "Plataformas digitais de booking marítimo",
+          "Rastreamento de contêineres (track and trace)",
+          "ETAs",
+          "Painéis e dashboards de BI",
+          "KPIs, SLAs e OTIF"
+        ]
+      }
+    },
+    {
+      "group": {
+        "en": "Productivity",
+        "pt-BR": "Produtividade"
+      },
+      "items": {
+        "en": [
+          "Microsoft Excel",
+          "Outlook",
+          "Microsoft Office",
+          "Artificial Intelligence tools"
+        ],
+        "pt-BR": [
+          "Microsoft Excel",
+          "Outlook",
+          "Pacote Office",
+          "Ferramentas de Inteligência Artificial"
+        ]
+      }
+    }
+  ]
+}

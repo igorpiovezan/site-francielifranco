@@ -1,0 +1,709 @@
+#!/usr/bin/env python3
+"""Build Francieli Rosa Franco's bilingual static site.
+
+Same methodology as igorpiovezan.com: content/*.json -> static HTML with inline CSS,
+hashed CSS-independent assets, sha256 meta CSP, robots/sitemap/llms files.
+Usage: python3 scripts/build.py --env prod|test --out dist
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import hashlib
+import html
+import json
+import re
+import secrets
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CONTENT = ROOT / "content"
+ASSETS = ROOT / "assets"
+SRC = ROOT / "src"
+
+BOTS = [
+    "*", "Googlebot", "Googlebot-Image", "Bingbot", "DuckDuckBot", "Applebot", "YandexBot",
+    "GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-User", "Claude-SearchBot",
+    "anthropic-ai", "Google-Extended", "Applebot-Extended", "PerplexityBot", "Perplexity-User",
+    "meta-externalagent", "Meta-ExternalFetcher", "Amazonbot", "CCBot", "cohere-ai",
+    "MistralAI-User", "DeepSeekBot", "Bytespider", "YouBot", "GrokBot", "xAI-SearchBot", "GrokAgent",
+]
+
+LOGOS = {
+    "mais-trading": ("logos/mais-trading.png", "light", "Mais Trading"),
+    "portobello": ("logos/portobello.svg", "light", "Portobello"),
+    "portobello-america": ("logos/portobello-america.svg", "dark", "Portobello America"),
+    "pointer": ("logos/pointer.svg", "light", "Pointer"),
+    "floor-decor": ("logos/floor-decor.svg", "light", "Floor & Decor"),
+    "hamburg-sud": ("logos/hamburg-sud.png", "light", "Hamburg Süd"),
+    "maersk": ("logos/maersk.svg", "light", "Maersk"),
+    "alianca": ("logos/alianca.svg", "light", "Aliança Navegação e Logística"),
+    "fgv": ("logos/fgv.svg", "light", "FGV"),
+    "estacio": ("logos/estacio.svg", "light", "Estácio"),
+    "ufsc": ("logos/ufsc.png", "dark", "UFSC"),
+    "ace": ("logos/ace.png", "dark", "ACE English Malta"),
+    "linkedin": ("logos/linkedin.svg", "light", "LinkedIn"),
+}
+
+CVS = [
+    {"file": "cv/francieli-rosa-franco-cv-en.pdf", "name": "francieli-rosa-franco-cv-en.pdf", "lang": "en"},
+    {"file": "cv/francieli-rosa-franco-cv-pt-br.pdf", "name": "francieli-rosa-franco-cv-pt-br.pdf", "lang": "pt-BR"},
+]
+
+UI = {
+    "en": {
+        "skip": "Skip to content", "navAbout": "About", "navPillars": "Focus", "navExperience": "Experience",
+        "navProject": "Project", "navSkills": "Skills", "navBackground": "Background", "navContact": "Contact",
+        "langName": "English", "switchTo": "Português", "aboutTitle": "About", "pillarsTitle": "Focus",
+        "experienceTitle": "Experience", "projectTitle": "Project", "skillsTitle": "Skills and tools",
+        "backgroundTitle": "Background", "education": "Education", "languages": "Languages",
+        "contactTitle": "Contact", "cvEn": "Download CV (English)", "cvPt": "Baixar CV (Português)",
+        "replay": "Replay entrance", "privacy": "Privacy",
+        "footerNote": "Public career profile. No contact form on this site.",
+        "connect": "For a conversation about customer service, customer success, international trade or logistics, use LinkedIn or email.",
+        "consentTitle": "Analytics cookies",
+        "consentBody": "Analytics run only if you accept. Nothing is sent for advertising.",
+        "consentAccept": "Accept", "consentDecline": "Decline",
+        "homeTitle": "Francieli Rosa Franco | Customer Service, Export & International Trade",
+        "homeDesc": "Francieli Rosa Franco: customer service, Customer Success, export and international trade, Key Account Management, private label and US retail. 14+ years. Portuguese, English and Spanish.",
+        "privacyTitle": "Privacy | Francieli Rosa Franco",
+        "privacyDesc": "How this site handles analytics and privacy.",
+        "notFoundTitle": "Page not found | Francieli Rosa Franco",
+        "backHome": "Back to home",
+        "plateRole": "Customer Service · International Trade",
+    },
+    "pt-BR": {
+        "skip": "Ir para o conteúdo", "navAbout": "Sobre", "navPillars": "Foco", "navExperience": "Experiência",
+        "navProject": "Projeto", "navSkills": "Competências", "navBackground": "Formação", "navContact": "Contato",
+        "langName": "Português", "switchTo": "English", "aboutTitle": "Sobre", "pillarsTitle": "Foco",
+        "experienceTitle": "Experiência", "projectTitle": "Projeto", "skillsTitle": "Competências e ferramentas",
+        "backgroundTitle": "Formação", "education": "Formação", "languages": "Idiomas",
+        "contactTitle": "Contato", "cvEn": "Download CV (English)", "cvPt": "Baixar CV (Português)",
+        "replay": "Repetir entrada", "privacy": "Privacidade",
+        "footerNote": "Perfil público de carreira. Este site não tem formulário de contato.",
+        "connect": "Para conversar sobre atendimento ao cliente, customer success, comércio exterior ou logística, use o LinkedIn ou o e-mail.",
+        "consentTitle": "Cookies de análise",
+        "consentBody": "A análise só roda se você aceitar. Nada é enviado para publicidade.",
+        "consentAccept": "Aceitar", "consentDecline": "Recusar",
+        "homeTitle": "Francieli Rosa Franco | Atendimento ao Cliente, Exportação e Comércio Exterior",
+        "homeDesc": "Francieli Rosa Franco: atendimento ao cliente, Customer Success, exportação e comércio exterior, Key Account Management e private label. Mais de 14 anos. Português, inglês e espanhol.",
+        "privacyTitle": "Privacidade | Francieli Rosa Franco",
+        "privacyDesc": "Como este site trata análise e privacidade.",
+        "notFoundTitle": "Página não encontrada | Francieli Rosa Franco",
+        "backHome": "Voltar ao início",
+        "plateRole": "Atendimento ao Cliente · Comércio Exterior",
+    },
+}
+
+PRIVACY = {
+    "en": [
+        "This is a public career profile. It does not ask for a name, email, or phone number. There is no contact form, account, checkout, or advertising.",
+        "When a Google Analytics 4 measurement ID is configured, Google Analytics runs only on this site's own hostnames, and only after a choice stored in this browser. Consent Mode v2 starts with analytics storage, ad storage, ad user data, and ad personalization denied. Accept sets those four signals to granted. Decline keeps them denied. The choice is stored under the localStorage key fran_consent and is not asked again in that browser.",
+        "Until analytics is configured, no analytics tag loads. Preview builds are marked noindex.",
+        "Links to LinkedIn leave this site. LinkedIn has its own policy.",
+        "The site does not sell personal data.",
+    ],
+    "pt-BR": [
+        "Este é um perfil público de carreira. Ele não pede nome, e-mail nem telefone. Não há formulário de contato, conta, pagamento ou publicidade.",
+        "Quando um ID de métricas do Google Analytics 4 está configurado, o Google Analytics roda apenas nos hostnames do próprio site, e só depois de uma escolha gravada neste navegador. O Consent Mode v2 começa com armazenamento de análise, armazenamento de anúncios, dados do usuário para anúncios e personalização de anúncios negados. Aceitar muda esses quatro sinais para concedido. Recusar mantém os quatro negados. A escolha fica na chave fran_consent do localStorage e não é pedida de novo nesse navegador.",
+        "Enquanto a análise não estiver configurada, nenhuma tag de análise carrega. As builds de prévia ficam com noindex.",
+        "Os links para o LinkedIn saem deste site. O LinkedIn tem a própria política.",
+        "O site não vende dados pessoais.",
+    ],
+}
+
+EXTRA_CSS = """
+/* Fran site: typographic hero (no portrait yet), monogram badges, small additions. */
+.hero-layout.no-photo {
+  grid-template-columns: minmax(0, 1.5fr) minmax(15rem, 0.62fr);
+  grid-template-areas: "copy plate" "proof plate";
+}
+.nameplate { grid-area: plate; margin: 0; align-self: center; }
+.nameplate-frame {
+  aspect-ratio: 4 / 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  padding: 2rem 1.4rem;
+  text-align: center;
+  background: #10211e;
+  color: #f6f1e7;
+  border: 1px solid rgba(226, 181, 106, 0.55);
+  border-radius: 0.4rem;
+  box-shadow: inset 0 0 0 10px #10211e, inset 0 0 0 11px rgba(226, 181, 106, 0.35);
+}
+.nameplate-mono {
+  font-family: var(--serif);
+  font-size: clamp(3.4rem, 6vw, 5.2rem);
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: #e2b56a;
+}
+.nameplate-rule { width: 3.5rem; height: 1px; background: #e2b56a; opacity: 0.8; }
+.nameplate-name { font-family: var(--serif); font-size: 1.25rem; line-height: 1.3; }
+.nameplate-role { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: #e2b56a; }
+.monogram {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 3.2rem; height: 2.75rem;
+  font-family: var(--serif); font-weight: 600; letter-spacing: 0.06em;
+  background: #10211e; color: #e2b56a;
+  border: 1px solid rgba(226, 181, 106, 0.5); border-radius: 0.35rem;
+}
+.brand-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+.brand-row .logo-chip { min-height: 3.4rem; padding: 0.55rem 0.8rem; }
+.brand-row .logo { max-height: 2.3rem; }
+.skill-group { margin: 1.2rem 0 0; }
+.skill-group h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+.steps { display: flex; flex-wrap: wrap; gap: 0.45rem; padding: 0; margin: 1rem 0 0; list-style: none; counter-reset: step; }
+.steps li { counter-increment: step; border: 1px solid rgba(226, 181, 106, 0.45); border-radius: 999px; padding: 0.3rem 0.8rem; background: rgba(246, 241, 231, 0.06); color: #f6f1e7; font-size: 0.92rem; }
+.steps li::before { content: counter(step) ". "; color: var(--brass); font-weight: 600; }
+.lang-list { list-style: none; padding: 0; margin: 0.6rem 0 0; display: grid; gap: 0.5rem; }
+.contact-list { list-style: none; padding: 0; margin: 0.6rem 0 0; display: grid; gap: 0.4rem; }
+@media (max-width: 860px) {
+  .hero-layout.no-photo {
+    grid-template-columns: 1fr;
+    grid-template-areas: "copy" "plate" "proof";
+  }
+  .nameplate-frame { aspect-ratio: auto; padding: 1.6rem 1.2rem; }
+  .nameplate { max-width: 22rem; }
+}
+"""
+
+SCRIPT_RE = re.compile(r"<script([^>]*)>(.*?)</script>", re.S)
+
+
+def load(name: str):
+    return json.loads((CONTENT / name).read_text(encoding="utf-8"))
+
+
+def e(value) -> str:
+    return html.escape(str(value), quote=True)
+
+
+def t(value, lang: str) -> str:
+    if isinstance(value, dict):
+        return value.get(lang) or value.get("en") or ""
+    return "" if value is None else str(value)
+
+
+def sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:10]
+
+
+def hashed_copy(src: Path, dest_dir: Path) -> str:
+    name = f"{src.stem}-{sha(src)}{src.suffix}"
+    shutil.copyfile(src, dest_dir / name)
+    return "/assets/" + name
+
+
+def image_size(path: Path) -> tuple[int, int]:
+    if path.suffix == ".svg":
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        m = re.search(r'viewBox="([\d.\s-]+)"', text)
+        if m:
+            parts = [float(x) for x in m.group(1).split()]
+            return max(1, round(parts[2])), max(1, round(parts[3]))
+        return 120, 40
+    from PIL import Image
+    with Image.open(path) as im:
+        return im.size
+
+
+class Site:
+    def __init__(self, env: str, out: Path):
+        self.env = env
+        self.out = out
+        self.site = load("site.json")
+        self.profile = load("profile.json")
+        self.exp = load("experience.json")
+        self.bg = load("background.json")
+        self.host = self.site["canonicalHost"].rstrip("/")
+        self.assets: dict = {}
+        self.logos: dict = {}
+
+    # ---------- assets ----------
+    def copy_assets(self) -> None:
+        adir = self.out / "assets"
+        adir.mkdir(parents=True, exist_ok=True)
+        for logo_id, (rel, chip, name) in LOGOS.items():
+            src = ASSETS / rel
+            w, h = image_size(src)
+            self.logos[logo_id] = {"src": hashed_copy(src, adir), "chip": chip, "name": name, "w": w, "h": h}
+        self.assets["motion"] = hashed_copy(SRC / "motion.js", adir)
+        self.assets["analytics"] = hashed_copy(SRC / "analytics.js", adir)
+        self.assets["og"] = hashed_copy(ASSETS / "og.png", adir)
+        self.assets["icon192"] = hashed_copy(ASSETS / "icon-192.png", adir)
+        self.assets["icon512"] = hashed_copy(ASSETS / "icon-512.png", adir)
+        for icon in ("favicon.ico", "apple-touch-icon.png"):
+            shutil.copyfile(ASSETS / icon, self.out / icon)
+        self.cvs = []
+        for cv in CVS:
+            shutil.copyfile(ASSETS / cv["file"], adir / cv["name"])
+            self.cvs.append({**cv, "href": "/assets/" + cv["name"]})
+
+    def logo_chip(self, logo_id: str, labeled: bool = False) -> str:
+        logo = self.logos[logo_id]
+        tone = " on-dark" if logo["chip"] == "dark" else ""
+        label = f'<span class="mark-name">{e(logo["name"])}</span>' if labeled else ""
+        return (f'<span class="logo-chip{tone}"><img class="logo" src="{e(logo["src"])}" width="{logo["w"]}" '
+                f'height="{logo["h"]}" alt="{e(logo["name"]) if labeled else ""}" loading="lazy" decoding="async">{label}</span>')
+
+    def marks(self, ids: list[str], monogram: str = "") -> str:
+        chips = [self.logo_chip(i) for i in ids]
+        if monogram:
+            chips.append(f'<span class="monogram" aria-hidden="true">{e(monogram)}</span>')
+        return f'<div class="org-marks">{"".join(chips)}</div>' if chips else ""
+
+    def cv_links(self, lang: str) -> str:
+        cvs = list(self.cvs)
+        if lang == "pt-BR":
+            cvs.sort(key=lambda c: c["lang"] != "pt-BR")
+        out = []
+        for cv in cvs:
+            label = UI[lang]["cvEn"] if cv["lang"] == "en" else UI[lang]["cvPt"]
+            out.append(f'<a href="{e(cv["href"])}" download="{e(cv["name"])}" lang="{cv["lang"]}" hreflang="{cv["lang"]}">{e(label)}</a>')
+        return "".join(out)
+
+    # ---------- head ----------
+    def abs(self, path: str) -> str:
+        return self.host + path
+
+    def json_ld(self, lang: str, page_url: str, title: str, desc: str, home: bool) -> str:
+        p = self.profile
+        person = {
+            "@type": "Person",
+            "@id": self.host + "/#person",
+            "name": p["name"],
+            "givenName": p["givenName"],
+            "additionalName": p["additionalName"],
+            "familyName": p["familyName"],
+            "alternateName": p["alternateName"],
+            "jobTitle": t(p["kicker"], lang),
+            "description": t(p["description"], lang),
+            "url": self.host + "/",
+            "image": self.abs(self.assets["og"]),
+            "email": "mailto:" + self.site["email"],
+            "telephone": self.site["phone"],
+            "sameAs": [self.site["linkedin"]],
+            "address": {"@type": "PostalAddress", "addressLocality": "Campinas", "addressRegion": "São Paulo", "addressCountry": "BR"},
+            "knowsLanguage": p["knowsLanguage"],
+            "knowsAbout": [s for g in self.bg["skills"] for s in g["items"][lang]],
+            "alumniOf": [
+                {"@type": "CollegeOrUniversity", "name": "Fundação Getulio Vargas (FGV)"},
+                {"@type": "CollegeOrUniversity", "name": "Estácio"},
+                {"@type": "CollegeOrUniversity", "name": "Universidade Federal de Santa Catarina (UFSC)"},
+                {"@type": "EducationalOrganization", "name": "ACE English Malta"},
+            ],
+            "hasOccupation": [
+                {"@type": "Occupation", "name": t(r["title"], lang), "occupationLocation": {"@type": "Place", "name": t(c["location"], lang)}}
+                for c in self.exp["companies"] for r in c["roles"]
+            ],
+        }
+        website = {"@type": "WebSite", "@id": self.host + "/#website", "url": self.host + "/", "name": p["name"],
+                   "inLanguage": ["en", "pt-BR"], "publisher": {"@id": self.host + "/#person"}}
+        page = {
+            "@type": ["WebPage", "ProfilePage"] if home else "WebPage",
+            "@id": page_url + "#webpage",
+            "url": page_url,
+            "name": title,
+            "description": desc,
+            "inLanguage": self.site["locales"][lang]["html"],
+            "isPartOf": {"@id": self.host + "/#website"},
+            "about": {"@id": self.host + "/#person"},
+            "primaryImageOfPage": self.abs(self.assets["og"]),
+        }
+        if home:
+            page["mainEntity"] = {"@id": self.host + "/#person"}
+        data = {"@context": "https://schema.org", "@graph": [person, website, page]}
+        return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "</script>"
+
+    def ga(self) -> str:
+        mid = self.site.get("ga4MeasurementId") or ""
+        hosts = self.site.get("analyticsHosts") or []
+        if not mid:
+            return ""
+        if not re.fullmatch(r"G-[A-Z0-9]{6,12}", mid):
+            raise SystemExit("invalid GA4 measurement id")
+        host_check = " || ".join(f'host === "{h}"' for h in hosts) or "false"
+        return f"""<script>
+(function () {{
+  var host = "";
+  try {{ host = String(location.hostname || "").toLowerCase().replace(/^www\\./, ""); }} catch (err) {{ return; }}
+  if (!({host_check})) return;
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {{ window.dataLayer.push(arguments); }}
+  window.gtag = gtag;
+  gtag("consent", "default", {{ ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied", wait_for_update: 500 }});
+  try {{
+    if (localStorage.getItem("fran_consent") === "granted") {{
+      gtag("consent", "update", {{ ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted", analytics_storage: "granted" }});
+    }}
+  }} catch (err) {{}}
+  gtag("js", new Date());
+  gtag("config", "{mid}", {{ anonymize_ip: true }});
+  function load() {{ var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id={mid}"; document.head.appendChild(s); }}
+  if (document.readyState === "complete") setTimeout(load, 1200); else window.addEventListener("load", function () {{ setTimeout(load, 1200); }});
+}})();
+</script>"""
+
+    def head(self, lang: str, title: str, desc: str, path: str, alts: dict, robots: str, home: bool) -> str:
+        loc = self.site["locales"][lang]
+        other = "pt-BR" if lang == "en" else "en"
+        page_url = self.abs(path)
+        og = self.abs(self.assets["og"])
+        metas = [
+            '<meta charset="utf-8">',
+            '<meta name="viewport" content="width=device-width, initial-scale=1">',
+            f"<title>{e(title)}</title>",
+            f'<meta name="description" content="{e(desc)}">',
+            f'<meta name="author" content="{e(self.profile["name"])}">',
+            f'<meta name="robots" content="{robots}">',
+            '<meta name="theme-color" content="#10211e">',
+            '<meta name="color-scheme" content="light dark">',
+            '<meta name="referrer" content="strict-origin-when-cross-origin">',
+            f'<meta property="og:site_name" content="{e(self.profile["name"])}">',
+            f'<meta property="og:type" content="{"profile" if home else "website"}">',
+            f'<meta property="og:title" content="{e(title)}">',
+            f'<meta property="og:description" content="{e(desc)}">',
+            f'<meta property="og:url" content="{e(page_url)}">',
+            f'<meta property="og:image" content="{e(og)}">',
+            '<meta property="og:image:width" content="1200">',
+            '<meta property="og:image:height" content="630">',
+            f'<meta property="og:image:alt" content="{e(self.profile["name"])}">',
+            f'<meta property="og:locale" content="{loc["og"]}">',
+            f'<meta property="og:locale:alternate" content="{self.site["locales"][other]["og"]}">',
+            '<meta name="twitter:card" content="summary_large_image">',
+            f'<meta name="twitter:title" content="{e(title)}">',
+            f'<meta name="twitter:description" content="{e(desc)}">',
+            f'<meta name="twitter:image" content="{e(og)}">',
+        ]
+        if home:
+            metas += ['<meta property="profile:first_name" content="Francieli">', '<meta property="profile:last_name" content="Franco">']
+        links = ['<link rel="icon" href="/favicon.ico" sizes="any">', '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+                 '<link rel="manifest" href="/site.webmanifest">']
+        if robots.startswith("index"):
+            links = [
+                f'<link rel="canonical" href="{e(page_url)}">',
+                f'<link rel="alternate" hreflang="en" href="{e(self.abs(alts["en"]))}">',
+                f'<link rel="alternate" hreflang="pt-BR" href="{e(self.abs(alts["pt-BR"]))}">',
+                f'<link rel="alternate" hreflang="x-default" href="{e(self.abs(alts["en"]))}">',
+            ] + links
+        css = (SRC / "site.css").read_text(encoding="utf-8") + EXTRA_CSS
+        return ("<!DOCTYPE html>\n" f'<html lang="{loc["html"]}">\n<head>\n' + "\n".join(metas) + "\n" + "\n".join(links)
+                + "\n" + self.json_ld(lang, page_url, title, desc, home) + "\n" + self.ga() + "\n<style>\n" + css + "\n</style>\n</head>\n")
+
+    # ---------- chrome ----------
+    def header(self, lang: str, page_id: str, alts: dict) -> str:
+        ui = UI[lang]
+        home = self.site["locales"][lang]["home"]
+        other = "pt-BR" if lang == "en" else "en"
+        nav = []
+        for anchor, key in (("about", "navAbout"), ("pillars", "navPillars"), ("experience", "navExperience"), ("project", "navProject"),
+                            ("skills", "navSkills"), ("background", "navBackground"), ("contact", "navContact")):
+            href = f"#{anchor}" if page_id == "home" else f"{home}#{anchor}"
+            nav.append(f'<a href="{href}">{e(ui[key])}</a>')
+        current = f'<span aria-current="page" lang="{self.site["locales"][lang]["html"]}">{e(ui["langName"])}</span>'
+        switch = f'<a href="{e(alts[other])}" hreflang="{self.site["locales"][other]["html"]}" lang="{self.site["locales"][other]["html"]}">{e(ui["switchTo"])}</a>'
+        return (f'<body>\n<div class="progress" aria-hidden="true"></div>\n<a class="skip" href="#content">{e(ui["skip"])}</a>'
+                '<header class="site-header"><div class="wrap">'
+                f'<a class="brand" href="{home}">{e(self.profile["name"])}</a>'
+                f'<nav class="nav" aria-label="{"Sections" if lang == "en" else "Seções"}">' + "".join(nav) + "</nav>"
+                f'<div class="lang">{current}{switch}</div></div></header>')
+
+    def footer(self, lang: str) -> str:
+        ui = UI[lang]
+        li = self.logo_chip("linkedin").replace('class="logo-chip', 'class="logo-chip is-inline', 1)
+        consent = ""
+        if self.site.get("ga4MeasurementId"):
+            consent = ('<div id="fran-consent" class="consent" hidden>'
+                       f'<p id="fran-consent-title"><strong>{e(ui["consentTitle"])}</strong></p>'
+                       f'<p>{e(ui["consentBody"])} <a href="{self.site["locales"][lang]["privacy"]}">{e(ui["privacy"])}</a>.</p>'
+                       '<div class="consent-actions">'
+                       f'<button type="button" data-consent="granted">{e(ui["consentAccept"])}</button>'
+                       f'<button type="button" data-consent="denied">{e(ui["consentDecline"])}</button>'
+                       "</div></div>")
+        return ('<footer class="site-footer"><div class="wrap">'
+                f'<p>{e(ui["footerNote"])}</p><p>{e(ui["connect"])}</p>'
+                '<p class="profile-links">'
+                f'<a href="{self.site["locales"][lang]["privacy"]}">{e(ui["privacy"])}</a>'
+                f'<a href="{e(self.site["linkedin"])}" rel="noopener noreferrer">{li}LinkedIn</a>'
+                f'<a href="mailto:{e(self.site["email"])}">{e(self.site["email"])}</a>'
+                f'{self.cv_links(lang)}'
+                "</p></div></footer>" + consent +
+                f'<script src="{e(self.assets["motion"])}"></script>'
+                f'<script src="{e(self.assets["analytics"])}" defer></script>'
+                "</body>\n</html>\n")
+
+    # ---------- pages ----------
+    def h2(self, n: str, label: str) -> str:
+        return f'<h2 class="reveal"><span class="chap-no" aria-hidden="true">{n}</span>{e(label)}</h2>'
+
+    def home(self, lang: str) -> str:
+        ui, p, s = UI[lang], self.profile, self.site
+        headline = " ".join(
+            f'<span>{e(x)}{"" if i == len(p["headline"][lang]) - 1 else "<span class=\"sep\" aria-hidden=\"true\"> |</span>"}</span>'
+            for i, x in enumerate(p["headline"][lang]))
+        li = self.logo_chip("linkedin").replace('class="logo-chip', 'class="logo-chip is-inline', 1)
+        hero = (
+            '<section class="hero"><div class="wrap hero-layout no-photo">'
+            '<div class="hero-copy">'
+            f'<p class="kicker">{e(t(p["kicker"], lang))}</p>'
+            '<h1><span class="name-line">Francieli Rosa</span> <span class="name-line">Franco</span></h1>'
+            f'<p class="hero-headline">{headline}</p>'
+            f'<p class="who-q">{e(t(p["whoQuestion"], lang))}</p>'
+            f'<p class="who">{e(t(p["lead"], lang))}</p>'
+            f'<p class="lede">{e(t(p["location"], lang))}</p>'
+            '<p class="hero-actions">'
+            f'<a href="{e(s["linkedin"])}" rel="noopener noreferrer">{li}LinkedIn</a>'
+            f'<a href="mailto:{e(s["email"])}">{e(s["email"])}</a>'
+            f'<a href="{e(s["phoneHref"])}">{e(s["phone"])}</a>'
+            f'{self.cv_links(lang)}'
+            "</p></div>"
+            '<figure class="nameplate"><div class="nameplate-frame">'
+            '<span class="nameplate-mono" aria-hidden="true">FRF</span><span class="nameplate-rule" aria-hidden="true"></span>'
+            f'<span class="nameplate-name">{e(p["name"])}</span><span class="nameplate-role">{e(ui["plateRole"])}</span>'
+            "</div></figure>"
+            f'<ul class="proof" aria-label="{e(ui["pillarsTitle"])}">' + "".join(
+                f'<li><strong>{e(x["value"])}</strong><span>{e(t(x["label"], lang))}</span></li>' for x in p["proof"]) + "</ul>"
+            "</div>"
+            f'<div class="wrap hero-context"><button type="button" class="replay">{e(ui["replay"])}</button></div></section>'
+        )
+        about_parts = []
+        for para in p["about"][lang]:
+            about_parts.append(f"<p>{e(para)}</p>")
+        site_url = self.host + s["locales"][lang]["home"]
+        links_line = (f'Website: {site_url} | LinkedIn: {s["linkedin"]}' if lang == "en"
+                      else f'Site: {site_url} | LinkedIn: {s["linkedin"]}')
+        about = (f'<section id="about"><div class="wrap">{self.h2("01", ui["aboutTitle"])}' + "".join(about_parts)
+                 + f"<p>{e(links_line)}</p>"
+                 + f'<p class="profile-links">{self.cv_links(lang)}</p></div></section>')
+        pillars = (f'<section id="pillars"><div class="wrap">{self.h2("02", ui["pillarsTitle"])}<div class="pillar-grid">' + "".join(
+            f'<article class="pillar reveal"><h3>{e(t(x["title"], lang))}</h3><p>{e(t(x["text"], lang))}</p></article>' for x in p["pillars"])
+            + "</div></div></section>")
+        companies = []
+        for c in self.exp["companies"]:
+            roles = []
+            for r in c["roles"]:
+                roles.append('<article class="role">'
+                             f'<p class="when">{e(t(r["when"], lang))}<br>{e(t(c["location"], lang))}</p>'
+                             f'<div><h4>{e(t(r["title"], lang))}</h4><ul>'
+                             + "".join(f"<li>{e(b)}</li>" for b in r["bullets"][lang]) + "</ul></div></article>")
+            companies.append('<article class="company"><div class="company-head">'
+                             f'{self.marks(c["logos"], c.get("monogram", ""))}'
+                             f'<h3>{e(c["name"])}</h3><p>{e(t(c["span"], lang))}</p></div>' + "".join(roles) + "</article>")
+        experience = f'<section id="experience"><div class="wrap">{self.h2("03", ui["experienceTitle"])}' + "".join(companies) + "</div></section>"
+        pr = self.exp["project"]
+        project = (f'<section class="band" id="project"><div class="wrap">{self.h2("04", ui["projectTitle"])}'
+                   f'{self.marks(pr["logos"])}<h3>{e(t(pr["name"], lang))}</h3>'
+                   f'<p class="muted">{e(t(pr["when"], lang))} · {e(t(pr["linked"], lang))}</p>'
+                   f'<p class="lede reveal">{e(t(pr["text"], lang))}</p>'
+                   '<ol class="steps">' + "".join(f"<li>{e(x)}</li>" for x in pr["steps"][lang]) + "</ol></div></section>")
+        skills = (f'<section id="skills"><div class="wrap">{self.h2("05", ui["skillsTitle"])}' + "".join(
+            f'<div class="skill-group"><h3>{e(t(g["group"], lang))}</h3><ul class="chips">'
+            + "".join(f"<li>{e(x)}</li>" for x in g["items"][lang]) + "</ul></div>" for g in self.bg["skills"]) + "</div></section>")
+        schools = "".join(
+            f'<article class="school">{self.marks(x["logos"])}<h4>{e(x["org"])}</h4><p>{e(t(x["degree"], lang))}</p>'
+            f'<p class="muted">{e(t(x["when"], lang))}</p></article>' for x in self.bg["education"])
+        langs = '<ul class="lang-list">' + "".join(
+            f'<li><strong>{e(t(x["name"], lang))}</strong>: {e(t(x["level"], lang))}'
+            + (f'. {e(t(x["note"], lang))}.' if t(x["note"], lang) else "") + "</li>" for x in self.bg["languages"]) + "</ul>"
+        background = (f'<section class="band" id="background"><div class="wrap">{self.h2("06", ui["backgroundTitle"])}'
+                      f'<h3>{e(ui["education"])}</h3>{schools}<h3>{e(ui["languages"])}</h3>{langs}</div></section>')
+        orgs = ["mais-trading", "portobello", "portobello-america", "pointer", "floor-decor", "hamburg-sud", "maersk", "alianca", "fgv", "estacio", "ufsc", "ace"]
+        contact = (f'<section id="contact"><div class="wrap">{self.h2("07", ui["contactTitle"])}'
+                   '<ul class="contact-list">'
+                   f'<li>{e(t(p["location"], lang))}</li>'
+                   f'<li><a href="mailto:{e(s["email"])}">{e(s["email"])}</a></li>'
+                   f'<li><a href="{e(s["phoneHref"])}">{e(s["phone"])}</a></li>'
+                   f'<li><a href="{e(s["linkedin"])}" rel="noopener noreferrer">linkedin.com/in/franfp</a></li>'
+                   "</ul>"
+                   f'<p class="profile-links">{self.cv_links(lang)}</p>'
+                   '<div class="brand-row" aria-label="Organizations">' + "".join(self.logo_chip(o, labeled=False) for o in orgs) + "</div>"
+                   "</div></section>")
+        return '<main id="content">' + hero + about + pillars + experience + project + skills + background + contact + "</main>"
+
+    def privacy(self, lang: str) -> str:
+        return (f'<main id="content"><section><div class="wrap"><h1>{e(UI[lang]["privacy"])}</h1>'
+                + "".join(f"<p>{e(x)}</p>" for x in PRIVACY[lang]) + "</div></section></main>")
+
+    def not_found(self) -> str:
+        return ('<main id="content"><section><div class="wrap"><h1>Page not found</h1>'
+                '<p><a href="/">Back to home</a> · <a href="/pt-br/">Página em português</a></p></div></section></main>')
+
+    # ---------- files ----------
+    def robots(self) -> str:
+        allow = self.env == "prod"
+        lines = [f"# {'Production' if allow else 'Preview'}: canonical host {self.host}/", "# Search and AI crawlers.", ""]
+        for bot in BOTS:
+            lines += [f"User-agent: {bot}", f"{'Allow' if allow else 'Disallow'}: /", ""]
+        if allow:
+            lines.append(f"Sitemap: {self.host}/sitemap.xml")
+        return "\n".join(lines).rstrip() + "\n"
+
+    def sitemap(self) -> str:
+        updated = self.site["updated"]
+        rows = []
+        for page, prio in (("home", "1.0"), ("privacy", "0.3")):
+            for lang in ("en", "pt-BR"):
+                path = self.site["locales"][lang][page]
+                alts = "".join(
+                    f'    <xhtml:link rel="alternate" hreflang="{h}" href="{e(self.abs(self.site["locales"][l][page]))}"/>\n'
+                    for h, l in (("en", "en"), ("pt-BR", "pt-BR"), ("x-default", "en")))
+                imgs = ""
+                if page == "home":
+                    imgs = ("\n    <image:image>\n" f"      <image:loc>{e(self.abs(self.assets['og']))}</image:loc>\n"
+                            f"      <image:title>{e(self.profile['name'])}</image:title>\n" "    </image:image>")
+                rows.append(f"  <url>\n    <loc>{e(self.abs(path))}</loc>\n    <lastmod>{updated}</lastmod>\n"
+                            f"    <changefreq>monthly</changefreq>\n    <priority>{prio}</priority>\n{alts.rstrip()}{imgs}\n  </url>")
+        return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+                '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"\n'
+                '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n")
+
+    def llms(self, full: bool) -> str:
+        h, p, s = self.host, self.profile, self.site
+        cv_en = h + "/assets/francieli-rosa-franco-cv-en.pdf"
+        cv_pt = h + "/assets/francieli-rosa-franco-cv-pt-br.pdf"
+        L = [
+            "# Francieli Rosa Franco",
+            "",
+            "> " + p["description"]["en"],
+            "",
+            "Francieli Rosa Franco (Fran) is based in Campinas, São Paulo, Brazil. Headline: " + " | ".join(p["headline"]["en"]) + ".",
+            "",
+            "## Key facts",
+            "",
+        ]
+        for para in p["about"]["en"]:
+            L.append(("- " + para[2:]) if para.startswith("• ") else ("- " + para))
+        L += [
+            "",
+            "## Contact",
+            "",
+            f"- Website (English): {h}/",
+            f"- Website (Português): {h}/pt-br/",
+            f"- LinkedIn: {s['linkedin']}",
+            f"- Email: {s['email']}",
+            f"- Phone: {s['phone']}",
+            f"- Resume PDF (English): {cv_en}",
+            f"- Currículo PDF (Português): {cv_pt}",
+            "",
+        ]
+        if full:
+            L += ["## Experience", ""]
+            for c in self.exp["companies"]:
+                L.append(f"### {c['name']} ({c['span']['en']}, {c['location']['en']})")
+                L.append("")
+                for r in c["roles"]:
+                    L.append(f"**{r['title']['en']}**, {r['when']['en']}")
+                    L.append("")
+                    L += [f"- {b}" for b in r["bullets"]["en"]]
+                    L.append("")
+            pr = self.exp["project"]
+            L += ["## Project", "", f"### {pr['name']['en']}", "", f"{pr['when']['en']}. {pr['linked']['en']}.", "", pr["text"]["en"], "",
+                  "Lifecycle steps: " + ", ".join(pr["steps"]["en"]) + ".", ""]
+            L += ["## Education", ""]
+            L += [f"- {x['org']}: {x['degree']['en']} ({x['when']['en']})" for x in self.bg["education"]]
+            L += ["", "## Languages", ""]
+            L += [f"- {x['name']['en']}: {x['level']['en']}" + (f", {x['note']['en']}" if x["note"]["en"] else "") for x in self.bg["languages"]]
+            L += ["", "## Skills and tools", ""]
+            L += [f"- {g['group']['en']}: " + ", ".join(g["items"]["en"]) for g in self.bg["skills"]]
+            L += ["", "## Resumo em português", "", p["description"]["pt-BR"], ""]
+            for c in self.exp["companies"]:
+                for r in c["roles"]:
+                    L.append(f"- {c['name']}: {r['title']['pt-BR']} ({r['when']['pt-BR']})")
+            L.append("")
+        L += ["## Education and languages", ""]
+        L += [f"- {x['org']}: {x['degree']['en']} ({x['when']['en']})" for x in self.bg["education"]]
+        L += [f"- {x['name']['en']}: {x['level']['en']}" for x in self.bg["languages"]]
+        L += ["", "## Pages", "", f"- [Home]({h}/)", f"- [Home in Portuguese]({h}/pt-br/)", f"- [Privacy]({h}/privacy/)",
+              f"- [Privacidade]({h}/pt-br/privacidade/)", f"- [Sitemap]({h}/sitemap.xml)"]
+        if not full:
+            L.append(f"- [Full profile for AI systems]({h}/llms-full.txt)")
+        return "\n".join(L).rstrip() + "\n"
+
+    def manifest(self) -> str:
+        return json.dumps({
+            "name": self.profile["name"], "short_name": "Francieli Franco", "lang": "en", "start_url": "/",
+            "display": "browser", "background_color": "#10211e", "theme_color": "#10211e",
+            "icons": [{"src": self.assets["icon192"], "sizes": "192x192", "type": "image/png"},
+                      {"src": self.assets["icon512"], "sizes": "512x512", "type": "image/png"}],
+        }, indent=2, ensure_ascii=False) + "\n"
+
+    def with_csp(self, doc: str) -> str:
+        hashes = []
+        for attrs, body in SCRIPT_RE.findall(doc):
+            if "application/ld+json" in attrs:
+                continue
+            hashes.append("'sha256-" + base64.b64encode(hashlib.sha256(body.encode("utf-8")).digest()).decode("ascii") + "'")
+        ga = "https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com"
+        policy = "; ".join([
+            "default-src 'self'",
+            "script-src 'self' " + " ".join(dict.fromkeys(hashes)) + " https://www.googletagmanager.com",
+            "style-src 'self' 'unsafe-inline'",
+            "img-src 'self' data: " + ga,
+            "font-src 'self' data:",
+            "connect-src 'self' " + ga,
+            "object-src 'none'",
+            "base-uri 'self'",
+            "form-action 'self'",
+        ])
+        tag = '<meta name="referrer" content="strict-origin-when-cross-origin">'
+        if tag not in doc:
+            raise SystemExit("referrer meta not found")
+        return doc.replace(tag, tag + f'\n<meta http-equiv="Content-Security-Policy" content="{policy}">', 1)
+
+    def write(self, rel: str, text: str) -> None:
+        path = self.out / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+    def build(self) -> None:
+        if self.out.exists():
+            shutil.rmtree(self.out)
+        self.out.mkdir(parents=True)
+        self.copy_assets()
+        indexable = self.env == "prod"
+        robots = "index, follow, max-image-preview:large" if indexable else "noindex, nofollow"
+        pages = [
+            ("index.html", "en", "home", "/", {"en": "/", "pt-BR": "/pt-br/"}),
+            ("pt-br/index.html", "pt-BR", "home", "/pt-br/", {"en": "/", "pt-BR": "/pt-br/"}),
+            ("privacy/index.html", "en", "privacy", "/privacy/", {"en": "/privacy/", "pt-BR": "/pt-br/privacidade/"}),
+            ("pt-br/privacidade/index.html", "pt-BR", "privacy", "/pt-br/privacidade/", {"en": "/privacy/", "pt-BR": "/pt-br/privacidade/"}),
+        ]
+        for rel, lang, pid, path, alts in pages:
+            ui = UI[lang]
+            title = ui["homeTitle"] if pid == "home" else ui["privacyTitle"]
+            desc = ui["homeDesc"] if pid == "home" else ui["privacyDesc"]
+            body = self.home(lang) if pid == "home" else self.privacy(lang)
+            doc = self.head(lang, title, desc, path, alts, robots, pid == "home") + self.header(lang, pid, alts) + body + self.footer(lang)
+            self.write(rel, self.with_csp(doc))
+        doc = (self.head("en", UI["en"]["notFoundTitle"], "Page not found.", "/404.html", {"en": "/", "pt-BR": "/pt-br/"}, "noindex, follow", False)
+               + self.header("en", "404", {"en": "/", "pt-BR": "/pt-br/"}) + self.not_found() + self.footer("en"))
+        self.write("404.html", self.with_csp(doc))
+        self.write("robots.txt", self.robots())
+        self.write("sitemap.xml", self.sitemap())
+        self.write("llms.txt", self.llms(False))
+        self.write("llms-full.txt", self.llms(True))
+        self.write("site.webmanifest", self.manifest())
+        key = self.site.get("indexNow") or ""
+        if not re.fullmatch(r"[0-9a-f]{32}", key):
+            key = secrets.token_hex(16)
+            self.site["indexNow"] = key
+            (CONTENT / "site.json").write_text(json.dumps(self.site, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        self.write(f"{key}.txt", key)
+        print(f"built {self.env} -> {self.out} (canonical {self.host})")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--env", choices=("prod", "test"), default="prod")
+    ap.add_argument("--out", default=str(ROOT / "dist"))
+    a = ap.parse_args()
+    Site(a.env, Path(a.out)).build()
+
+
+if __name__ == "__main__":
+    main()

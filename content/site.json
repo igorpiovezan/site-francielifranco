@@ -1,0 +1,28 @@
+{
+  "canonicalHost": "https://saffron-ledger-zfh9.here.now",
+  "updated": "2026-12-26",
+  "ga4MeasurementId": "G-S9RWWBL9GT",
+  "analyticsHosts": [
+    "saffron-ledger-zfh9.here.now",
+    "francielifranco.com"
+  ],
+  "indexNow": "ee30c0569e989d424bdc05b21c4096cb",
+  "linkedin": "https://www.linkedin.com/in/franfp",
+  "email": "francieli.francoo@gmail.com",
+  "phone": "+55 48 99645-1975",
+  "phoneHref": "tel:+5548996451975",
+  "locales": {
+    "en": {
+      "html": "en",
+      "og": "en_US",
+      "home": "/",
+      "privacy": "/privacy/"
+    },
+    "pt-BR": {
+      "html": "pt-BR",
+      "og": "pt_BR",
+      "home": "/pt-br/",
+      "privacy": "/pt-br/privacidade/"
+    }
+  }
+}

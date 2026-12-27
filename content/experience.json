@@ -1,0 +1,271 @@
+{
+  "companies": [
+    {
+      "id": "mais-trading",
+      "name": "Mais Trading",
+      "logos": [
+        "mais-trading"
+      ],
+      "location": {
+        "en": "Florianópolis, SC, Brazil",
+        "pt-BR": "Florianópolis, SC"
+      },
+      "span": {
+        "en": "May 2022 to Apr 2025",
+        "pt-BR": "mai 2022 a abr 2025"
+      },
+      "roles": [
+        {
+          "title": {
+            "en": "Sales Executive",
+            "pt-BR": "Executivo de Vendas"
+          },
+          "when": {
+            "en": "May 2022 to Apr 2025",
+            "pt-BR": "mai 2022 a abr 2025"
+          },
+          "bullets": {
+            "en": [
+              "Worked with a focus on ceramic tiles and ceramic pieces, such as bathtubs and related items, with exports from China, India and Brazil to clients worldwide.",
+              "Company context: international surfaces trading company since 2016, with porcelain and ceramic tiles, sanitaryware and bathtubs from origins such as Brazil, China and India, for importers, distributors and home centers.",
+              "Worked across operations and sales, serving B2B and B2C clients and managing supplier relationships.",
+              "Financial support, logistics and foreign trade documentation, including commercial invoice, packing list and certificate of origin, with experience handling different cargo types.",
+              "Experience in international environments, focused on operational efficiency, negotiation and business development.",
+              "Used the Mais Trading ERP for order management, container and ETA tracking, customs clearance and BI dashboards, plus foreign trade documentation routines in Siscomex."
+            ],
+            "pt-BR": [
+              "Atuação com foco em revestimentos cerâmicos e peças de cerâmica, como banheiras e afins, com exportações a partir da China, da Índia e do Brasil para clientes em todo o mundo.",
+              "Contexto da empresa: trading internacional de revestimentos e superfícies desde 2016, com porcelanato, revestimentos cerâmicos, louças sanitárias e banheiras de origens como Brasil, China e Índia, para importadores, distribuidores e home centers.",
+              "Atuação integrada no comercial e no operacional, atendendo clientes B2B e B2C e mantendo relacionamento com fornecedores.",
+              "Suporte financeiro, logística e documentação de comércio exterior, incluindo fatura comercial, packing list e certificado de origem, com experiência com diferentes tipos de carga.",
+              "Experiência em ambiente internacional, com foco em eficiência operacional, negociação e desenvolvimento de negócios.",
+              "Uso do ERP Mais Trading para gestão de pedidos, rastreamento de contêineres e ETAs, desembaraço aduaneiro e dashboards de BI, além de rotinas de documentação de comex no Siscomex."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "portobello",
+      "name": "Portobello Grupo",
+      "logos": [
+        "portobello",
+        "portobello-america",
+        "pointer"
+      ],
+      "location": {
+        "en": "Tijucas, SC, Brazil",
+        "pt-BR": "Tijucas, SC"
+      },
+      "span": {
+        "en": "May 2018 to May 2022, and Oct 2010 to Mar 2011",
+        "pt-BR": "mai 2018 a mai 2022, e out 2010 a mar 2011"
+      },
+      "roles": [
+        {
+          "title": {
+            "en": "Trade Export Analyst",
+            "pt-BR": "Trade Export Analyst"
+          },
+          "when": {
+            "en": "May 2018 to May 2022",
+            "pt-BR": "mai 2018 a mai 2022"
+          },
+          "bullets": {
+            "en": [
+              "Sales and export work across the 3 brands of Portobello Grupo: Cerâmica Portobello, Portobello América (United States and North America) and Pointer, in international markets such as the United States and North America, Latin America (LATAM), Europe, Asia and Oceania. Group context: the Portobello unit exports to over 80 countries, with ceramic and porcelain tiles.",
+              "Key account focal point and Key Account Management, with emphasis on Floor & Decor, a major US retailer (US Retail).",
+              "Deep experience with private label products across the full lifecycle: brand management, product and portfolio development and specifications, packaging management, production planning and scheduling, samples, alignment with cross-functional teams, document compliance (Siscomex Portal Único and DU-E), international logistics and final delivery to the client.",
+              "Experience handling different cargo types and Incoterms (FOB, CIF, CFR, EXW) in export and international logistics.",
+              "Supported team and process leadership, helping with organization, demand alignment and better execution.",
+              "Used Salesforce (CRM), an order management and export ERP, Portal Único Siscomex and DU-E for customs documentation, and BI dashboards with commercial and operational indicators."
+            ],
+            "pt-BR": [
+              "Atuação comercial e de exportação nas 3 marcas do Portobello Grupo: Cerâmica Portobello, Portobello América (Estados Unidos e América do Norte) e Pointer, em mercados internacionais como Estados Unidos e América do Norte, América Latina (LATAM), Europa, Ásia e Oceania. Contexto do grupo: a unidade Portobello exporta para mais de 80 países, com revestimentos cerâmicos e porcelanatos.",
+              "Focal point e gestão de grandes contas (Key Account Management), com destaque para a Floor & Decor, grande varejista dos Estados Unidos (US Retail).",
+              "Experiência profunda com produtos private label em todo o ciclo de vida: gestão de marca, desenvolvimento e especificações de produtos e portfólio, gestão de embalagens, planejamento e agenda de produção, amostras, alinhamento com equipes multifuncionais (cross-functional), conformidade documental (Portal Único Siscomex e DU-E), logística internacional e entrega final ao cliente.",
+              "Experiência com diferentes tipos de carga e com Incoterms (FOB, CIF, CFR, EXW) na exportação e na logística internacional.",
+              "Apoio à liderança de equipes e processos, com organização, alinhamento de demandas e melhoria da execução.",
+              "Uso de Salesforce (CRM), ERP de gestão de pedidos e exportação, Portal Único Siscomex e DU-E para documentação aduaneira, e painéis de BI com indicadores comerciais e operacionais."
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Export Intern",
+            "pt-BR": "Estagiária de Exportação"
+          },
+          "when": {
+            "en": "Oct 2010 to Mar 2011",
+            "pt-BR": "out 2010 a mar 2011"
+          },
+          "bullets": {
+            "en": [
+              "Selected among the 30 approved, out of hundreds of candidates, after assessments and group dynamics, and chosen for the export area.",
+              "Served and followed up international clients across the full sales cycle: sample shipping, sales support and logistics follow-up through delivery.",
+              "Experience with overseas markets, including Europe, Asia and Oceania."
+            ],
+            "pt-BR": [
+              "Selecionada entre os 30 aprovados, dentre centenas de candidatos, após avaliações e dinâmicas, e escolhida para a área de exportação.",
+              "Atendimento e acompanhamento de clientes internacionais em todo o ciclo comercial: envio de amostras, suporte durante as vendas e acompanhamento logístico até a entrega.",
+              "Experiência com mercados overseas, incluindo Europa, Ásia e Oceania."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hamburg-sud",
+      "name": "Hamburg Süd (Hamburg Süd and Maersk group)",
+      "logos": [
+        "hamburg-sud",
+        "maersk",
+        "alianca"
+      ],
+      "location": {
+        "en": "Itajaí, SC, Brazil",
+        "pt-BR": "Itajaí, SC"
+      },
+      "span": {
+        "en": "Oct 2010 to Apr 2018",
+        "pt-BR": "out 2010 a abr 2018"
+      },
+      "roles": [
+        {
+          "title": {
+            "en": "Customer Service Representative",
+            "pt-BR": "Customer Service Representative"
+          },
+          "when": {
+            "en": "Oct 2010 to Apr 2018",
+            "pt-BR": "out 2010 a abr 2018"
+          },
+          "bullets": {
+            "en": [
+              "Customer service for global clients, with reach across all continents.",
+              "Focal point and Key Account Management for major international accounts, aligning requests, keeping communication efficient and supporting commercial and logistics operations.",
+              "Hands-on exposure to the supply chain and logistics chain, including visits to ports, ships, bonded warehouses and clients, building a practical view of export, import and international shipping.",
+              "Worked with logistics teams on cabotage, freight closing and operational planning support, with experience handling different cargo types in ocean shipping.",
+              "Context of the global container shipping operations supported: dry cargo, refrigerated (reefer) cargo, special cargo (project and out of gauge) and dangerous goods (IMO), plus Brazilian cabotage by Aliança Navegação e Logística, part of the same group.",
+              "Professional exchange between group offices, including a visit to the Hamburg office in Germany.",
+              "Used Salesforce (Service Cloud and Sales Cloud), digital ocean booking and container tracking platforms (track and trace), Bill of Lading (B/L), VGM and EDI."
+            ],
+            "pt-BR": [
+              "Atendimento a clientes globais, com atuação em todos os continentes.",
+              "Focal point e gestão de grandes contas internacionais (Key Account Management), com alinhamento de demandas, comunicação eficiente e suporte às operações comerciais e logísticas.",
+              "Contato direto com a cadeia de suprimentos (supply chain) e a cadeia logística, incluindo visitas a portos, navios, recintos alfandegados e clientes, ampliando a visão prática da exportação, da importação e do transporte internacional.",
+              "Colaboração com as equipes de logística em cabotagem, fechamento de fretes e suporte ao planejamento operacional, com experiência com diferentes tipos de carga no transporte marítimo.",
+              "Contexto das operações globais de transporte marítimo de contêineres atendidas: carga seca (dry), refrigerada (reefer), especial (projeto e fora de padrão) e perigosa (IMO), além da cabotagem brasileira da Aliança Navegação e Logística, do mesmo grupo.",
+              "Intercâmbio profissional entre escritórios do grupo, incluindo visita ao escritório em Hamburgo, Alemanha.",
+              "Uso de Salesforce (Service Cloud e Sales Cloud), plataformas digitais de booking marítimo e rastreamento de contêineres (track and trace), Bill of Lading (B/L), VGM e EDI."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "interferencia",
+      "name": "Interferência Treinamento",
+      "logos": [],
+      "monogram": "IT",
+      "location": {
+        "en": "Tijucas, SC, Brazil",
+        "pt-BR": "Tijucas, SC"
+      },
+      "span": {
+        "en": "May 2008 to Nov 2010",
+        "pt-BR": "mai 2008 a nov 2010"
+      },
+      "roles": [
+        {
+          "title": {
+            "en": "Administrative Manager",
+            "pt-BR": "Gerente Administrativa"
+          },
+          "when": {
+            "en": "Sep 2009 to Nov 2010",
+            "pt-BR": "set 2009 a nov 2010"
+          },
+          "bullets": {
+            "en": [
+              "Administrative management of 4 units, in Tijucas, São João Batista, Nova Trento and Porto Belo.",
+              "Administrative routines, unit operations, team support and customer service, plus support for sales and client relationships.",
+              "Taught some classes at the schools, supporting teaching needs."
+            ],
+            "pt-BR": [
+              "Gestão administrativa das 4 unidades, em Tijucas, São João Batista, Nova Trento e Porto Belo.",
+              "Rotinas administrativas, organização operacional das unidades, suporte às equipes e atendimento ao público, além de apoio a vendas e relacionamento com clientes.",
+              "Ministrou algumas aulas nas escolas, apoiando as demandas pedagógicas."
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Teacher",
+            "pt-BR": "Professora"
+          },
+          "when": {
+            "en": "May 2008 to Nov 2009",
+            "pt-BR": "mai 2008 a nov 2009"
+          },
+          "bullets": {
+            "en": [
+              "Selected among students, while still in the IT and Secretarial training program, to work as a teacher.",
+              "Taught basic and advanced IT and vocational courses such as Business Administration and Secretarial Studies."
+            ],
+            "pt-BR": [
+              "Selecionada entre os alunos, ainda durante a formação em Informática e Secretariado, para atuar como professora.",
+              "Aulas de Informática Básica e Avançada e de cursos profissionalizantes, como Administração e Secretariado."
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "project": {
+    "name": {
+      "en": "Private Label: Floor & Decor (Portobello Grupo)",
+      "pt-BR": "Private Label: Floor & Decor (Portobello Grupo)"
+    },
+    "when": {
+      "en": "May 2018 to May 2022",
+      "pt-BR": "mai 2018 a mai 2022"
+    },
+    "linked": {
+      "en": "Linked to Trade Export Analyst, Portobello Grupo",
+      "pt-BR": "Vinculado a Trade Export Analyst, Portobello Grupo"
+    },
+    "logos": [
+      "floor-decor",
+      "portobello"
+    ],
+    "text": {
+      "en": "Worked as focal point for Floor & Decor, a major US retailer, on private label products, with experience across the full lifecycle: brand management, product and portfolio development and specifications, packaging management, production planning and scheduling, samples, alignment with cross-functional teams, document compliance (Siscomex Portal Único and DU-E), international logistics and final delivery to the client.",
+      "pt-BR": "Atuação como focal point da Floor & Decor, grande varejista dos Estados Unidos, em produtos private label, com experiência em todo o ciclo de vida: gestão de marca, desenvolvimento e especificações de produtos e portfólio, gestão de embalagens, planejamento e agenda de produção, amostras, alinhamento com equipes multifuncionais, conformidade documental (Portal Único Siscomex e DU-E), logística internacional e entrega final ao cliente."
+    },
+    "steps": {
+      "en": [
+        "Brand management",
+        "Product and portfolio development and specifications",
+        "Packaging management",
+        "Production planning and scheduling",
+        "Samples",
+        "Cross-functional alignment",
+        "Document compliance (Siscomex Portal Único and DU-E)",
+        "International logistics",
+        "Final delivery to the client"
+      ],
+      "pt-BR": [
+        "Gestão de marca",
+        "Desenvolvimento e especificações de produtos e portfólio",
+        "Gestão de embalagens",
+        "Planejamento e agenda de produção",
+        "Amostras",
+        "Alinhamento com equipes multifuncionais",
+        "Conformidade documental (Portal Único Siscomex e DU-E)",
+        "Logística internacional",
+        "Entrega final ao cliente"
+      ]
+    }
+  }
+}

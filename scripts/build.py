@@ -125,6 +125,26 @@ MENTION_RULES = [
     {"keys": ["Artificial Intelligence", "Inteligência Artificial"], "logo": "icon-ai", "label": {"en": "AI tools", "pt-BR": "Ferramentas de IA"}},
 ]
 
+def sharp_asset(src: Path, dest_dir: Path, width: int, height: int) -> dict:
+    """Point srcset at the original as a 2x source and cap layout at half size."""
+    href = hashed_copy(src, dest_dir)
+    return {"src": href, "src2": href, "w": max(1, width // 2), "h": max(1, height // 2)}
+
+
+def img_tag(asset: dict, alt: str, class_name: str) -> str:
+    """High-priority hero image with explicit dimensions."""
+    style = f'--media-max-w: {asset["w"]}px; --media-max-h: {asset["h"]}px'
+    return (f'<img class="{class_name}" src="{e(asset["src2"])}" srcset="{e(asset["src2"])} 2x" style="{style}" '
+            f'width="{asset["w"]}" height="{asset["h"]}" alt="{e(alt)}" fetchpriority="high" decoding="async">')
+
+
+PORTRAIT_FILE = "francieli-rosa-franco.jpg"
+PORTRAIT_WEBP = "francieli-rosa-franco.webp"
+PORTRAIT_ALT = {
+    "en": "Francieli Rosa Franco, Customer Service, Export and International Trade",
+    "pt-BR": "Francieli Rosa Franco, Atendimento ao Cliente, Exportação e Comércio Exterior",
+}
+
 CVS = [
     {"file": "cv/francieli-rosa-franco-cv-en.pdf", "name": "francieli-rosa-franco-cv-en.pdf", "lang": "en"},
     {"file": "cv/francieli-rosa-franco-cv-pt-br.pdf", "name": "francieli-rosa-franco-cv-pt-br.pdf", "lang": "pt-BR"},
@@ -150,7 +170,6 @@ UI = {
         "privacyDesc": "How this site handles analytics and privacy.",
         "notFoundTitle": "Page not found | Francieli Rosa Franco",
         "backHome": "Back to home",
-        "plateRole": "Customer Service · International Trade",
     },
     "pt-BR": {
         "skip": "Ir para o conteúdo", "navAbout": "Sobre", "navPillars": "Foco", "navExperience": "Experiência",
@@ -171,7 +190,6 @@ UI = {
         "privacyDesc": "Como este site trata análise e privacidade.",
         "notFoundTitle": "Página não encontrada | Francieli Rosa Franco",
         "backHome": "Voltar ao início",
-        "plateRole": "Atendimento ao Cliente · Comércio Exterior",
     },
 }
 
@@ -193,37 +211,7 @@ PRIVACY = {
 }
 
 EXTRA_CSS = """
-/* Fran site: typographic hero (no portrait yet), monogram badges, small additions. */
-.hero-layout.no-photo {
-  grid-template-columns: minmax(0, 1.5fr) minmax(15rem, 0.62fr);
-  grid-template-areas: "copy plate" "proof plate";
-}
-.nameplate { grid-area: plate; margin: 0; align-self: center; }
-.nameplate-frame {
-  aspect-ratio: 4 / 5;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1.1rem;
-  padding: 2rem 1.4rem;
-  text-align: center;
-  background: #10211e;
-  color: #f6f1e7;
-  border: 1px solid rgba(226, 181, 106, 0.55);
-  border-radius: 0.4rem;
-  box-shadow: inset 0 0 0 10px #10211e, inset 0 0 0 11px rgba(226, 181, 106, 0.35);
-}
-.nameplate-mono {
-  font-family: var(--serif);
-  font-size: clamp(3.4rem, 6vw, 5.2rem);
-  line-height: 1;
-  letter-spacing: 0.06em;
-  color: #e2b56a;
-}
-.nameplate-rule { width: 3.5rem; height: 1px; background: #e2b56a; opacity: 0.8; }
-.nameplate-name { font-family: var(--serif); font-size: 1.25rem; line-height: 1.3; }
-.nameplate-role { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: #e2b56a; }
+/* Fran site: monogram badges and small additions. */
 .monogram {
   display: inline-flex; align-items: center; justify-content: center;
   width: 3.2rem; height: 2.75rem;
@@ -242,15 +230,6 @@ EXTRA_CSS = """
 .steps li::before { content: counter(step) ". "; color: var(--brass); font-weight: 600; }
 .lang-list { list-style: none; padding: 0; margin: 0.6rem 0 0; display: grid; gap: 0.5rem; }
 .contact-list { list-style: none; padding: 0; margin: 0.6rem 0 0; display: grid; gap: 0.4rem; }
-@media (max-width: 860px) {
-  .hero-layout.no-photo {
-    grid-template-columns: 1fr;
-    grid-template-areas: "copy" "plate" "proof";
-  }
-  .nameplate-frame { aspect-ratio: auto; padding: 1.6rem 1.2rem; }
-  .nameplate { max-width: 22rem; }
-}
-
 .project-card { padding: 1.4rem 0; border-top: 1px solid rgba(226, 181, 106, 0.22); }
 .project-card:first-of-type { border-top: 0; padding-top: 0.4rem; }
 .project-card h3 { margin: 0.7rem 0 0.25rem; }
@@ -351,6 +330,10 @@ class Site:
         self.assets["motion"] = hashed_copy(SRC / "motion.js", adir)
         self.assets["analytics"] = hashed_copy(SRC / "analytics.js", adir)
         self.assets["og"] = hashed_copy(ASSETS / "og.png", adir)
+        shutil.copyfile(ASSETS / "photos" / PORTRAIT_FILE, adir / PORTRAIT_FILE)
+        self.assets["portrait_jpg"] = "/assets/" + PORTRAIT_FILE
+        self.portrait_size = image_size(ASSETS / "photos" / PORTRAIT_WEBP)
+        self.assets["portrait"] = sharp_asset(ASSETS / "photos" / PORTRAIT_WEBP, adir, *self.portrait_size)
         self.assets["icon192"] = hashed_copy(ASSETS / "icon-192.png", adir)
         self.assets["icon512"] = hashed_copy(ASSETS / "icon-512.png", adir)
         for icon in ("favicon.ico", "apple-touch-icon.png"):
@@ -427,8 +410,21 @@ class Site:
     def abs(self, path: str) -> str:
         return self.host + path
 
+    def portrait_image_object(self, lang: str) -> dict:
+        url = self.abs(self.assets["portrait_jpg"])
+        return {
+            "@type": "ImageObject",
+            "@id": self.host + "/#portrait",
+            "url": url,
+            "contentUrl": url,
+            "width": self.portrait_size[0],
+            "height": self.portrait_size[1],
+            "caption": PORTRAIT_ALT[lang],
+        }
+
     def json_ld(self, lang: str, page_url: str, title: str, desc: str, home: bool) -> str:
         p = self.profile
+        portrait_obj = self.portrait_image_object(lang)
         person = {
             "@type": "Person",
             "@id": self.host + "/#person",
@@ -440,7 +436,7 @@ class Site:
             "jobTitle": t(p["kicker"], lang),
             "description": t(p["description"], lang),
             "url": self.host + "/",
-            "image": self.abs(self.assets["og"]),
+            "image": portrait_obj if home else self.abs(self.assets["portrait"]["src"]),
             "email": "mailto:" + self.site["email"],
             "telephone": self.site["phone"],
             "sameAs": [self.site["linkedin"]],
@@ -471,7 +467,7 @@ class Site:
             "inLanguage": self.site["locales"][lang]["html"],
             "isPartOf": {"@id": self.host + "/#website"},
             "about": {"@id": self.host + "/#person"},
-            "primaryImageOfPage": self.abs(self.assets["og"]),
+            "primaryImageOfPage": portrait_obj if home else self.abs(self.assets["og"]),
         }
         if home:
             page["mainEntity"] = {"@id": self.host + "/#person"}
@@ -530,7 +526,7 @@ class Site:
             f'<meta property="og:image" content="{e(og)}">',
             '<meta property="og:image:width" content="1200">',
             '<meta property="og:image:height" content="630">',
-            f'<meta property="og:image:alt" content="{e(self.profile["name"])}">',
+            f'<meta property="og:image:alt" content="{e(PORTRAIT_ALT[lang])}">',
             f'<meta property="og:locale" content="{loc["og"]}">',
             f'<meta property="og:locale:alternate" content="{self.site["locales"][other]["og"]}">',
             '<meta name="twitter:card" content="summary_large_image">',
@@ -605,8 +601,13 @@ class Site:
             f'<span>{e(x)}{"" if i == len(p["headline"][lang]) - 1 else "<span class=\"sep\" aria-hidden=\"true\"> |</span>"}</span>'
             for i, x in enumerate(p["headline"][lang]))
         li = self.logo_chip("linkedin").replace('class="logo-chip', 'class="logo-chip is-inline', 1)
+        picture = self.assets["portrait"]
+        frame_max = max(1, min(picture["w"], picture["h"] * 3 // 4))
         hero = (
-            '<section class="hero"><div class="wrap hero-layout no-photo">'
+            '<section class="hero"><div class="wrap hero-layout">'
+            f'<figure class="portrait is-photo"><div class="portrait-frame" style="--frame-max: {frame_max}px">'
+            f'{img_tag(picture, alt=PORTRAIT_ALT[lang], class_name="portrait-img")}</div>'
+            f'<figcaption>{e(p["name"])}</figcaption></figure>'
             '<div class="hero-copy">'
             f'<p class="kicker">{e(t(p["kicker"], lang))}</p>'
             '<h1><span class="name-line">Francieli Rosa</span> <span class="name-line">Franco</span></h1>'
@@ -620,10 +621,6 @@ class Site:
             f'<a href="{e(s["phoneHref"])}">{e(s["phone"])}</a>'
             f'{self.cv_links(lang)}'
             "</p></div>"
-            '<figure class="nameplate"><div class="nameplate-frame">'
-            '<span class="nameplate-mono" aria-hidden="true">FRF</span><span class="nameplate-rule" aria-hidden="true"></span>'
-            f'<span class="nameplate-name">{e(p["name"])}</span><span class="nameplate-role">{e(ui["plateRole"])}</span>'
-            "</div></figure>"
             f'<ul class="proof" aria-label="{e(ui["pillarsTitle"])}">' + "".join(
                 f'<li><strong>{e(x["value"])}</strong><span>{e(t(x["label"], lang))}</span></li>' for x in p["proof"]) + "</ul>"
             "</div>"
@@ -737,8 +734,18 @@ class Site:
                     for h, l in (("en", "en"), ("pt-BR", "pt-BR"), ("x-default", "en")))
                 imgs = ""
                 if page == "home":
-                    imgs = ("\n    <image:image>\n" f"      <image:loc>{e(self.abs(self.assets['og']))}</image:loc>\n"
-                            f"      <image:title>{e(self.profile['name'])}</image:title>\n" "    </image:image>")
+                    imgs = ""
+                    entries = (
+                        (self.assets["portrait_jpg"], PORTRAIT_ALT[lang]),
+                        (self.assets["portrait"]["src"], ""),
+                        (self.assets["og"], ""),
+                    )
+                    for href, caption in entries:
+                        imgs += ("\n    <image:image>\n" f"      <image:loc>{e(self.abs(href))}</image:loc>\n"
+                                 f"      <image:title>{e(self.profile['name'])}</image:title>\n")
+                        if caption:
+                            imgs += f"      <image:caption>{e(caption)}</image:caption>\n"
+                        imgs += "    </image:image>"
                 rows.append(f"  <url>\n    <loc>{e(self.abs(path))}</loc>\n    <lastmod>{updated}</lastmod>\n"
                             f"    <changefreq>monthly</changefreq>\n    <priority>{prio}</priority>\n{alts.rstrip()}{imgs}\n  </url>")
         return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
@@ -770,6 +777,7 @@ class Site:
             f"- LinkedIn: {s['linkedin']}",
             f"- Email: {s['email']}",
             f"- Phone: {s['phone']}",
+            f"- Portrait: {h}{self.assets['portrait_jpg']}",
             f"- Resume PDF (English): {cv_en}",
             f"- Currículo PDF (Português): {cv_pt}",
             "",

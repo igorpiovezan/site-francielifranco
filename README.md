@@ -32,4 +32,4 @@ python3 scripts/scan_secrets.py
 - `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/llms-full.txt`
 - `/assets/francieli-rosa-franco-cv-en.pdf`, `/assets/francieli-rosa-franco-cv-pt-br.pdf`
 
-No portrait is published yet. The hero uses a typographic nameplate.
+The hero and OG card use the 3:4 portrait in assets/photos/. The stable JPEG is published at /assets/francieli-rosa-franco.jpg. Run scripts/make_assets.py after replacing the portrait.

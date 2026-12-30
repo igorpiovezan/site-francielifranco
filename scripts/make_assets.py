@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Raster brand images for Francieli Rosa Franco's site: OG card, favicons, icons.
-Typographic, same palette as igorpiovezan.com. No photo."""
+Portrait and text, same palette as igorpiovezan.com."""
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -19,13 +19,27 @@ def font(path, size):
 def og():
     w, h = 1200, 630
     image = Image.new("RGB", (w, h), INK)
+    with Image.open(ASSETS / "photos" / "francieli-rosa-franco.jpg") as src:
+        photo = src.convert("RGB").resize((360, 480), Image.LANCZOS)
+    image.paste(photo, (758, 75))
     d = ImageDraw.Draw(image)
     d.rectangle((48, 48, w - 48, h - 48), outline=BRASS, width=3)
-    d.text((w / 2, h * 0.27), "FRANCIELI ROSA", font=font(SANS, 34), fill=BRASS, anchor="mm")
-    d.text((w / 2, h * 0.45), "FRANCO", font=font(SERIF, 104), fill=CREAM, anchor="mm")
-    d.text((w / 2, h * 0.63), "Customer Service  ·  Export & International Trade", font=font(SANS, 32), fill=CREAM, anchor="mm")
-    d.text((w / 2, h * 0.73), "Key Account Management  ·  Private Label & US Retail", font=font(SANS, 28), fill=CREAM, anchor="mm")
-    d.text((w / 2, h * 0.84), "Portuguese, English & Spanish", font=font(SANS, 26), fill=BRASS, anchor="mm")
+    d.rectangle((757, 74, 1118, 555), outline=BRASS, width=2)
+    lines = [
+        (180, "FRANCIELI ROSA", SANS, 34, BRASS),
+        (255, "FRANCO", SERIF, 100, CREAM),
+        (345, "Customer Service", SANS, 30, CREAM),
+        (390, "Export & International Trade", SANS, 30, CREAM),
+        (440, "Key Account Management", SANS, 28, CREAM),
+        (480, "Private Label & US Retail", SANS, 28, CREAM),
+        (535, "Portuguese, English & Spanish", SANS, 26, BRASS),
+    ]
+    for y, text, path, size, fill in lines:
+        f = font(path, size)
+        while d.textlength(text, font=f) > 620:
+            size -= 1
+            f = font(path, size)
+        d.text((90, y), text, font=f, fill=fill, anchor="lm")
     return image
 
 
@@ -41,6 +55,8 @@ def icon(size):
 def main():
     ASSETS.mkdir(exist_ok=True)
     og().save(ASSETS / "og.png", "PNG", optimize=True)
+    with Image.open(ASSETS / "photos" / "francieli-rosa-franco.jpg") as src:
+        src.convert("RGB").save(ASSETS / "photos" / "francieli-rosa-franco.webp", "WEBP", quality=86, method=6)
     icon(180).save(ASSETS / "apple-touch-icon.png", "PNG", optimize=True)
     icon(192).save(ASSETS / "icon-192.png", "PNG", optimize=True)
     icon(512).save(ASSETS / "icon-512.png", "PNG", optimize=True)

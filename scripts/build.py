@@ -273,10 +273,9 @@ EXTRA_CSS = """
 .gallery-head .logo { display: block; width: 6.5rem; height: 2.4rem; object-fit: contain; }
 .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
 .gallery-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 0.4rem; background: var(--paper); color: var(--ink); }
-.gallery-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; background: #f6f1e7; }
 .gallery-body { display: flex; flex-direction: column; flex: 1; padding: 1rem 1.1rem 1.1rem; }
 .gallery-body time { color: var(--muted); font-size: 0.82rem; letter-spacing: 0.1em; font-weight: 600; }
-.gallery-body h4 { margin: 0.4rem 0 1rem; font-family: var(--serif); font-size: 1.2rem; line-height: 1.3; }
+.gallery-body h4 { margin: 0.4rem 0 0.75rem; font-family: var(--serif); font-size: 1.2rem; line-height: 1.3; }
 .gallery-credit { margin: auto 0 0; color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
 .gallery-credit a { color: var(--ink); text-decoration: underline; text-underline-offset: 0.15em; }
 @media (max-width: 900px) { .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -350,10 +349,6 @@ class Site:
         self.assets["motion"] = hashed_copy(SRC / "motion.js", adir)
         self.assets["analytics"] = hashed_copy(SRC / "analytics.js", adir)
         self.assets["og"] = hashed_copy(ASSETS / "og.png", adir)
-        for group in self.gallery_data["groups"]:
-            for item in group["items"]:
-                if item.get("image"):
-                    item["image"]["src"] = hashed_copy(ASSETS / item["image"]["file"], adir)
         shutil.copyfile(ASSETS / "photos" / PORTRAIT_FILE, adir / PORTRAIT_FILE)
         self.assets["portrait_jpg"] = "/assets/" + PORTRAIT_FILE
         self.portrait_size = image_size(ASSETS / "photos" / PORTRAIT_WEBP)
@@ -741,17 +736,8 @@ class Site:
             cards = []
             for item in group["items"]:
                 title = t(item["title"], lang)
-                image = item.get("image")
-                media = ""
-                if image:
-                    media = (f'<img class="gallery-img" src="{e(image["src"])}" width="{image["width"]}" height="{image["height"]}" '
-                             f'alt="{e(title)}" loading="lazy" decoding="async">')
                 credit = ("Source: " if en else "Fonte: ") + link(item["url"], item["source"])
-                if image and item.get("imageSource"):
-                    imsrc = item["imageSource"]
-                    credit += " · " + ("Image: " if en else "Imagem: ") + link(imsrc["url"], imsrc["name"])
-                cls = "gallery-card" if image else "gallery-card text-only"
-                cards.append(f'<article class="{cls}">{media}<div class="gallery-body">'
+                cards.append('<article class="gallery-card"><div class="gallery-body">'
                              f'<time datetime="{e(item["year"])}">{e(item["year"])}</time>'
                              f'<h4>{e(title)}</h4><p class="gallery-credit">{credit}</p></div></article>')
             groups.append(f'<div class="gallery-group" data-company="{e(group["id"])}">'

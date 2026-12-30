@@ -265,6 +265,25 @@ EXTRA_CSS = """
 .school .logo-chip .logo, .org-marks .logo-chip .logo { max-height: 3.2rem; height: 3.2rem; }
 .chips li.has-logo { display: inline-flex; align-items: center; gap: 0.4rem; padding-left: 0.35rem; }
 .chips li.has-logo img { height: 1.15rem; width: auto; max-width: 1.7rem; object-fit: contain; background: #fff; border-radius: 0.2rem; }
+#company-highlights { scroll-margin-top: 8rem; }
+.gallery-group { margin-top: 2.2rem; }
+.gallery-head { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1rem; }
+.gallery-head h3 { margin: 0; }
+.gallery-head .logo-chip { flex: 0 0 auto; }
+.gallery-head .logo { display: block; width: 6.5rem; height: 2.4rem; object-fit: contain; }
+.gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+.gallery-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 0.4rem; background: var(--paper); color: var(--ink); }
+.gallery-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; background: #f6f1e7; }
+.gallery-body { display: flex; flex-direction: column; flex: 1; padding: 1rem 1.1rem 1.1rem; }
+.gallery-body time { color: var(--muted); font-size: 0.82rem; letter-spacing: 0.1em; font-weight: 600; }
+.gallery-body h4 { margin: 0.4rem 0 1rem; font-family: var(--serif); font-size: 1.2rem; line-height: 1.3; }
+.gallery-credit { margin: auto 0 0; color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.gallery-credit a { color: var(--ink); text-decoration: underline; text-underline-offset: 0.15em; }
+@media (max-width: 900px) { .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .gallery-grid { grid-template-columns: minmax(0, 1fr); }
+  #company-highlights { scroll-margin-top: 10rem; }
+}
 """
 
 SCRIPT_RE = re.compile(r"<script([^>]*)>(.*?)</script>", re.S)
@@ -315,6 +334,7 @@ class Site:
         self.profile = load("profile.json")
         self.exp = load("experience.json")
         self.bg = load("background.json")
+        self.gallery_data = load("gallery.json")
         self.host = self.site["canonicalHost"].rstrip("/")
         self.assets: dict = {}
         self.logos: dict = {}
@@ -330,6 +350,10 @@ class Site:
         self.assets["motion"] = hashed_copy(SRC / "motion.js", adir)
         self.assets["analytics"] = hashed_copy(SRC / "analytics.js", adir)
         self.assets["og"] = hashed_copy(ASSETS / "og.png", adir)
+        for group in self.gallery_data["groups"]:
+            for item in group["items"]:
+                if item.get("image"):
+                    item["image"]["src"] = hashed_copy(ASSETS / item["image"]["file"], adir)
         shutil.copyfile(ASSETS / "photos" / PORTRAIT_FILE, adir / PORTRAIT_FILE)
         self.assets["portrait_jpg"] = "/assets/" + PORTRAIT_FILE
         self.portrait_size = image_size(ASSETS / "photos" / PORTRAIT_WEBP)
@@ -694,7 +718,7 @@ class Site:
                     + f'<div class="logo-group"><h3>{e(ui["techTitle"])}</h3><div class="tech-marks stack-logos">'
                     + "".join(self.tech_chip(x, lang) for x in self.bg["technologies"])
                     + "</div></div></div></section>")
-        contact = (f'<section id="contact"><div class="wrap">{self.h2("08", ui["contactTitle"])}'
+        contact = (f'<section id="contact"><div class="wrap">{self.h2("09", ui["contactTitle"])}'
                    '<ul class="contact-list">'
                    f'<li>{e(t(p["location"], lang))}</li>'
                    f'<li><a href="mailto:{e(s["email"])}">{e(s["email"])}</a></li>'
@@ -703,7 +727,38 @@ class Site:
                    "</ul>"
                    f'<p class="profile-links">{self.cv_links(lang)}</p>'
                    "</div></section>")
-        return '<main id="content">' + hero + about + pillars + experience + project + skills + background + showcase + contact + "</main>"
+        return '<main id="content">' + hero + about + pillars + experience + project + skills + background + showcase + self.gallery(lang) + contact + "</main>"
+
+    def gallery(self, lang: str) -> str:
+        g = self.gallery_data
+        en = lang == "en"
+
+        def link(url: str, name: str) -> str:
+            return f'<a href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(name)}</a>'
+
+        groups = []
+        for group in g["groups"]:
+            cards = []
+            for item in group["items"]:
+                title = t(item["title"], lang)
+                image = item.get("image")
+                media = ""
+                if image:
+                    media = (f'<img class="gallery-img" src="{e(image["src"])}" width="{image["width"]}" height="{image["height"]}" '
+                             f'alt="{e(title)}" loading="lazy" decoding="async">')
+                credit = ("Source: " if en else "Fonte: ") + link(item["url"], item["source"])
+                if image and item.get("imageSource"):
+                    imsrc = item["imageSource"]
+                    credit += " · " + ("Image: " if en else "Imagem: ") + link(imsrc["url"], imsrc["name"])
+                cls = "gallery-card" if image else "gallery-card text-only"
+                cards.append(f'<article class="{cls}">{media}<div class="gallery-body">'
+                             f'<time datetime="{e(item["year"])}">{e(item["year"])}</time>'
+                             f'<h4>{e(title)}</h4><p class="gallery-credit">{credit}</p></div></article>')
+            groups.append(f'<div class="gallery-group" data-company="{e(group["id"])}">'
+                          f'<div class="gallery-head">{self.logo_chip(group["logo"])}<h3>{e(group["name"])}</h3></div>'
+                          '<div class="gallery-grid">' + "".join(cards) + "</div></div>")
+        return (f'<section id="company-highlights"><div class="wrap">{self.h2("08", t(g["title"], lang))}'
+                f'<p class="lede">{e(t(g["intro"], lang))}</p>' + "".join(groups) + "</div></section>")
 
     def privacy(self, lang: str) -> str:
         return (f'<main id="content"><section><div class="wrap"><h1>{e(UI[lang]["privacy"])}</h1>'
@@ -806,7 +861,12 @@ class Site:
             L += [f"- {x['name']['en']}: {x['level']['en']}" + (f", {x['note']['en']}" if x["note"]["en"] else "") for x in self.bg["languages"]]
             L += ["", "## Skills and tools", ""]
             L += [f"- {g['group']['en']}: " + ", ".join(g["items"]["en"]) for g in self.bg["skills"]]
-            L += ["", "## Resumo em português", "", p["description"]["pt-BR"], ""]
+            L += ["", "## " + self.gallery_data["title"]["en"], "", self.gallery_data["intro"]["en"], ""]
+            for group in self.gallery_data["groups"]:
+                L += ["### " + group["name"], ""]
+                L += [f"- {item['year']}: [{item['title']['en']}]({item['url']}) (Source: {item['source']})" for item in group["items"]]
+                L.append("")
+            L += ["## Resumo em português", "", p["description"]["pt-BR"], ""]
             for c in self.exp["companies"]:
                 for r in c["roles"]:
                     L.append(f"- {c['name']}: {r['title']['pt-BR']} ({r['when']['pt-BR']})")

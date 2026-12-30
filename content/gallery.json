@@ -1,0 +1,181 @@
+{
+  "title": {
+    "en": "Company highlights",
+    "pt-BR": "Contexto das empresas"
+  },
+  "intro": {
+    "en": "These are public news stories and company announcements from the periods when Francieli worked at these companies.",
+    "pt-BR": "Estas são notícias públicas e comunicados das empresas referentes aos períodos em que Francieli trabalhou nelas."
+  },
+  "groups": [
+    {
+      "id": "portobello",
+      "name": "Portobello Grupo",
+      "logo": "portobello",
+      "items": [
+        {
+          "year": "2018",
+          "title": {
+            "en": "Portobello America announces US HQ and factory",
+            "pt-BR": "Portobello America anuncia sede e fábrica nos EUA"
+          },
+          "url": "https://www.ucbjournal.com/portobello-america-to-locate-in-baxter-create-record-investment-in-putnam-county/",
+          "source": "UCB Journal",
+          "image": {
+            "file": "gallery/gallery-01.webp",
+            "width": 900,
+            "height": 675
+          }
+        },
+        {
+          "year": "2019",
+          "title": {
+            "en": "Portobello 2019: internationalization and Nashville event",
+            "pt-BR": "Portobello 2019: internacionalização e evento em Nashville"
+          },
+          "url": "https://www.portobello.com.br/data/sustainability/pdf/Relatorio-PB_2019_pocket.pdf",
+          "source": "Portobello",
+          "image": {
+            "file": "gallery/gallery-02.webp",
+            "width": 900,
+            "height": 608
+          },
+          "imageSource": {
+            "url": "https://blog.archtrends.com/relatorio-de-sustentabilidade-2019/",
+            "name": "Archtrends"
+          }
+        },
+        {
+          "year": "2019",
+          "title": {
+            "en": "Portobello America at Coverings 2019",
+            "pt-BR": "Portobello America na Coverings 2019"
+          },
+          "url": "https://www.floorcoveringweekly.com/main/topnews/coverings-2019-product-previews--25918",
+          "source": "Floor Covering Weekly",
+          "image": {
+            "file": "gallery/gallery-03.webp",
+            "width": 700,
+            "height": 350
+          }
+        },
+        {
+          "year": "2021",
+          "title": {
+            "en": "Construction begins on Portobello's US factory",
+            "pt-BR": "Começam as obras da fábrica da Portobello nos EUA"
+          },
+          "url": "https://www.floorcoveringweekly.com/main/topnews/portobello-america-to-start-construction-in-us-35983",
+          "source": "Floor Covering Weekly",
+          "image": {
+            "file": "gallery/gallery-04.webp",
+            "width": 900,
+            "height": 473
+          }
+        },
+        {
+          "year": "2021",
+          "title": {
+            "en": "Portobello foreign market revenue grows 50% in 2021",
+            "pt-BR": "Mercado externo da Portobello cresce 50% em 2021"
+          },
+          "url": "https://ri.portobello.com.br/Download.aspx?Arquivo=O9WhWlLaPA1dszhmnZsy6w==&linguagem=pt",
+          "source": "Portobello",
+          "image": {
+            "file": "gallery/gallery-05.webp",
+            "width": 637,
+            "height": 900
+          }
+        },
+        {
+          "year": "2022",
+          "title": {
+            "en": "Portobello America debuts Terralma at Coverings 2022",
+            "pt-BR": "Portobello America lança Terralma na Coverings 2022"
+          },
+          "url": "https://www.fcnews.net/2022/03/portobello-america-to-debut-terralma-porcelain-collection/",
+          "source": "Floor Covering News",
+          "image": {
+            "file": "gallery/gallery-06.webp",
+            "width": 900,
+            "height": 470
+          }
+        }
+      ]
+    },
+    {
+      "id": "hamburg-sud",
+      "name": "Hamburg Süd",
+      "logo": "hamburg-sud",
+      "items": [
+        {
+          "year": "2015",
+          "title": {
+            "en": "Hamburg Süd receives Electrolux award",
+            "pt-BR": "Hamburg Süd recebe prêmio da Electrolux"
+          },
+          "url": "https://mundologistica.com.br/noticias/hamburg-sud-recebe-premio-da-electrolux",
+          "source": "Mundo Logística"
+        },
+        {
+          "year": "2016",
+          "title": {
+            "en": "Hamburg Süd named best ocean carrier 2016 (AgTC)",
+            "pt-BR": "Hamburg Süd, melhor transportadora marítima de 2016 (AgTC)"
+          },
+          "url": "https://www.tecnologistica.com.br/br/noticias/reconhecimento/9965/hamburg-sud-e-premiada-pela-coalizao-para-transportes-agricolas/",
+          "source": "Tecnologística",
+          "image": {
+            "file": "gallery/gallery-08.webp",
+            "width": 900,
+            "height": 600
+          }
+        },
+        {
+          "year": "2016",
+          "title": {
+            "en": "Maersk and Oetker Group announce Hamburg Süd acquisition",
+            "pt-BR": "Maersk e Grupo Oetker anunciam compra da Hamburg Süd"
+          },
+          "url": "https://www.ogmoitajai.com.br/portal/noticias/exibirNoticia.asp?noticia=2308",
+          "source": "OGMO Itajaí",
+          "image": {
+            "file": "gallery/gallery-09.webp",
+            "width": 640,
+            "height": 425
+          }
+        },
+        {
+          "year": "2017",
+          "title": {
+            "en": "Maersk closes Hamburg Süd acquisition",
+            "pt-BR": "Maersk conclui compra da Hamburg Süd"
+          },
+          "url": "https://investor.maersk.com/news-releases/news-release-details/ap-moller-maersk-maersk-line-acquisition-hamburg-sud-closed",
+          "source": "Maersk"
+        }
+      ]
+    },
+    {
+      "id": "mais-trading",
+      "name": "Mais Trading",
+      "logo": "mais-trading",
+      "items": [
+        {
+          "year": "2022",
+          "title": {
+            "en": "Mais Trading: timeline, India and private brands in 2022",
+            "pt-BR": "Mais Trading: trajetória, Índia e marcas próprias em 2022"
+          },
+          "url": "https://www.maistrading.com.br/pt/sobre/",
+          "source": "Mais Trading",
+          "image": {
+            "file": "gallery/gallery-11.webp",
+            "width": 900,
+            "height": 473
+          }
+        }
+      ]
+    }
+  ]
+}

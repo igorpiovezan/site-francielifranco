@@ -266,7 +266,10 @@ EXTRA_CSS = """
 .chips li.has-logo { display: inline-flex; align-items: center; gap: 0.4rem; padding-left: 0.35rem; }
 .chips li.has-logo img { height: 1.15rem; width: auto; max-width: 1.7rem; object-fit: contain; background: #fff; border-radius: 0.2rem; }
 #company-highlights { scroll-margin-top: 8rem; }
-.gallery-group { margin-top: 2.2rem; }
+.gallery-group { margin-top: 2.2rem; scroll-margin-top: 8rem; }
+@media (max-width: 600px) { .gallery-group { scroll-margin-top: 10rem; } }
+.role-highlights a { white-space: nowrap; }
+
 .gallery-head { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1rem; }
 .gallery-head h3 { margin: 0; }
 .gallery-head .logo-chip { flex: 0 0 auto; }
@@ -661,10 +664,17 @@ class Site:
         for c in self.exp["companies"]:
             roles = []
             for r in c["roles"]:
+                highlight_html = ""
+                if r.get("highlights"):
+                    label = "See company highlights" if lang == "en" else "Ver contexto das empresas"
+                    highlight_html = ('<ul class="role-highlights"><li><span class="role-highlight-text">'
+                                      f'{e(t(r["highlights"], lang))}</span> '
+                                      f'<a href="#company-highlights-{e(c["id"])}">{label}</a></li></ul>')
                 roles.append('<article class="role">'
                              f'<p class="when">{e(t(r["when"], lang))}<br>{e(t(c["location"], lang))}</p>'
                              f'<div><h4>{e(t(r["title"], lang))}</h4><ul>'
                              + "".join(f"<li>{e(b)}</li>" for b in r["bullets"][lang]) + "</ul>"
+                             + highlight_html
                              + self.mentioned(c["name"] + " " + " ".join(r["bullets"][lang]), lang)
                              + "</div></article>")
             companies.append('<article class="company"><div class="company-head">'
@@ -740,7 +750,7 @@ class Site:
                 cards.append('<article class="gallery-card"><div class="gallery-body">'
                              f'<time datetime="{e(item["year"])}">{e(item["year"])}</time>'
                              f'<h4>{e(title)}</h4><p class="gallery-credit">{credit}</p></div></article>')
-            groups.append(f'<div class="gallery-group" data-company="{e(group["id"])}">'
+            groups.append(f'<div class="gallery-group" id="company-highlights-{e(group["id"])}" data-company="{e(group["id"])}">'
                           f'<div class="gallery-head">{self.logo_chip(group["logo"])}<h3>{e(group["name"])}</h3></div>'
                           '<div class="gallery-grid">' + "".join(cards) + "</div></div>")
         return (f'<section id="company-highlights"><div class="wrap">{self.h2("08", t(g["title"], lang))}'
@@ -832,6 +842,8 @@ class Site:
                     L.append(f"**{r['title']['en']}**, {r['when']['en']}")
                     L.append("")
                     L += [f"- {b}" for b in r["bullets"]["en"]]
+                    if r.get("highlights"):
+                        L += ["", f"- {r['highlights']['en']} [Company highlights]({h}/#company-highlights-{c['id']})"]
                     L.append("")
             L += ["## Projects", ""]
             for pr in self.exp["projects"]:

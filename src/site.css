@@ -2081,3 +2081,46 @@ a:active { color: #632238; }
     color: #000;
   }
 }
+
+/* Random repeats: only transform and opacity change. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sheen-repeat {
+    from { transform: translateX(-130%); }
+    to { transform: translateX(130%); }
+  }
+  .portrait.is-photo .portrait-frame.shine-a::after {
+    animation: sheen 1.5s var(--ease) both;
+  }
+  .portrait.is-photo .portrait-frame.shine-b::after {
+    animation: sheen-repeat 1.5s var(--ease) both;
+  }
+}
+
+.rose-glide-layer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  z-index: 2;
+}
+.rose-glide { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .rose-glide {
+    display: block;
+    position: absolute;
+    left: 0;
+    width: 24px;
+    height: 34px;
+    opacity: 0;
+    border-radius: 100% 0 100% 0;
+    background: linear-gradient(145deg, #fbe7ec, #d9899b);
+    border: 1px solid rgba(142, 59, 85, 0.45);
+    animation: rose-glide 3.2s ease-in-out forwards;
+  }
+  @keyframes rose-glide {
+    0% { opacity: 0; transform: translate3d(var(--gx0), 0, 0) rotate(-30deg); }
+    15%, 75% { opacity: 0.65; }
+    100% { opacity: 0; transform: translate3d(var(--gx1), var(--gy), 0) rotate(130deg); }
+  }
+}
+@media print { .rose-glide-layer { display: none !important; } }

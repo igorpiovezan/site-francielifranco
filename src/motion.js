@@ -935,3 +935,123 @@
     }
   }
 })();
+
+
+/* Independent, subtle repeats for the portrait and hero. */
+(function () {
+  var hero = document.querySelector(".hero");
+  if (!hero || !window.matchMedia) return;
+  var media = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var paused = [];
+  var effects = [];
+
+  function randomDelay() { return 6000 + Math.random() * 12000; }
+
+  function effect(play, stop) {
+    var fx = { timer: 0, remaining: randomDelay(), started: 0, play: play, stop: stop };
+    fx.resume = function () {
+      if (fx.timer || document.hidden || media.matches) return;
+      fx.started = Date.now();
+      fx.timer = window.setTimeout(function () {
+        fx.timer = 0;
+        if (document.hidden || media.matches) return;
+        if (!document.hidden) fx.play();
+        fx.remaining = randomDelay();
+        fx.resume();
+      }, fx.remaining);
+    };
+    fx.pause = function () {
+      if (!fx.timer) return;
+      window.clearTimeout(fx.timer);
+      fx.timer = 0;
+      fx.remaining = Math.max(0, fx.remaining - (Date.now() - fx.started));
+    };
+    effects.push(fx);
+    fx.resume();
+    return fx;
+  }
+
+  var portrait = hero.querySelector(".portrait.is-photo .portrait-frame");
+  if (portrait) {
+    var flip = false;
+    effect(function () {
+      flip = !flip;
+      portrait.classList.toggle("shine-a", flip);
+      portrait.classList.toggle("shine-b", !flip);
+    }, function () {
+      portrait.classList.remove("shine-a", "shine-b");
+    });
+  }
+
+  var petalLayer = document.createElement("div");
+  petalLayer.className = "rose-glide-layer";
+  petalLayer.setAttribute("aria-hidden", "true");
+
+  effect(function () {
+    if (petalLayer.firstChild) petalLayer.removeChild(petalLayer.firstChild);
+    if (!petalLayer.parentNode) hero.appendChild(petalLayer);
+    var petal = document.createElement("span");
+    petal.className = "rose-glide";
+    var W = hero.clientWidth;
+    var H = Math.min(hero.clientHeight, window.innerHeight);
+    var reverse = Math.random() < 0.5;
+    var x = reverse ? W * (0.65 + Math.random() * 0.25) : W * Math.random() * 0.3;
+    var y = H * (0.08 + Math.random() * 0.5);
+    var distance = W * (0.35 + Math.random() * 0.25) * (reverse ? -1 : 1);
+    petal.style.top = Math.round(y) + "px";
+    petal.style.setProperty("--gx0", Math.round(x) + "px");
+    petal.style.setProperty("--gx1", Math.round(x + distance) + "px");
+    petal.style.setProperty("--gy", Math.round(40 + Math.random() * 80) + "px");
+    petal.addEventListener("animationend", function () {
+      if (petal.parentNode) petal.parentNode.removeChild(petal);
+    });
+    petalLayer.appendChild(petal);
+  }, function () {
+    petalLayer.textContent = "";
+  });
+
+  function stopAll() {
+    for (var i = 0; i < effects.length; i++) {
+      effects[i].pause();
+      effects[i].stop();
+    }
+  }
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      for (var i = 0; i < effects.length; i++) effects[i].pause();
+      if (hero.getAnimations) {
+        var anims = hero.getAnimations({ subtree: true });
+        for (var j = 0; j < anims.length; j++) {
+          if (anims[j].playState === "running" &&
+              (anims[j].animationName === "sheen" || anims[j].animationName === "sheen-repeat")) {
+            anims[j].pause();
+            paused.push(anims[j]);
+          }
+        }
+      }
+      setPetalPaused(true);
+    } else {
+      for (var k = 0; k < paused.length; k++) {
+        if (!media.matches) {
+          try { paused[k].play(); } catch (err) {}
+        }
+      }
+      paused = [];
+      setPetalPaused(false);
+      for (var m = 0; m < effects.length; m++) effects[m].resume();
+    }
+  });
+
+  function setPetalPaused(value) {
+    var petal = hero.querySelector(".rose-glide");
+    if (petal) petal.style.animationPlayState = value ? "paused" : "running";
+  }
+
+  function preferenceChanged() {
+    if (media.matches) stopAll();
+    else for (var i = 0; i < effects.length; i++) effects[i].resume();
+  }
+  if (media.addEventListener) media.addEventListener("change", preferenceChanged);
+  else if (media.addListener) media.addListener(preferenceChanged);
+})();

@@ -165,8 +165,8 @@ UI = {
         "consentBody": "Analytics run only if you accept. Nothing is sent for advertising.",
         "consentAccept": "Accept", "consentDecline": "Decline",
         "homeTitle": "Francieli Rosa Franco | Customer Service, Export & International Trade",
-        "homeDesc": "I am Francieli Rosa Franco. My experience includes customer service, Customer Success, export and international trade, Key Account Management, private label and US retail. I have 14+ years of experience. I speak Portuguese, English and Spanish.",
-        "schemaDesc": "Francieli Rosa Franco: customer service, Customer Success, export and international trade, Key Account Management, private label and US retail. 14+ years. Portuguese, English and Spanish.",
+        "homeDesc": "I am Francieli Rosa Franco. My experience includes customer service, Customer Success, export and international trade, Key Account Management, private label and US retail. I have a 17-year career, with 14+ years in trade, customer service and logistics. I speak Portuguese, English and Spanish.",
+        "schemaDesc": "Francieli Rosa Franco: customer service, Customer Success, export and international trade, Key Account Management, private label and US retail. 17-year career, 14+ years in trade, customer service and logistics. Portuguese, English and Spanish.",
         "privacyTitle": "Privacy | Francieli Rosa Franco",
         "privacyDesc": "How this site handles analytics and privacy.",
         "notFoundTitle": "Page not found | Francieli Rosa Franco",
@@ -186,8 +186,8 @@ UI = {
         "consentBody": "A análise só roda se você aceitar. Nada é enviado para publicidade.",
         "consentAccept": "Aceitar", "consentDecline": "Recusar",
         "homeTitle": "Francieli Rosa Franco | Atendimento ao Cliente, Exportação e Comércio Exterior",
-        "homeDesc": "Sou Francieli Rosa Franco. Minha experiência inclui atendimento ao cliente, Customer Success, exportação e comércio exterior, Key Account Management e private label. Tenho mais de 14 anos de experiência. Falo português, inglês e espanhol.",
-        "schemaDesc": "Francieli Rosa Franco: atendimento ao cliente, Customer Success, exportação e comércio exterior, Key Account Management e private label. Mais de 14 anos. Português, inglês e espanhol.",
+        "homeDesc": "Sou Francieli Rosa Franco. Minha experiência inclui atendimento ao cliente, Customer Success, exportação e comércio exterior, Key Account Management e private label. Tenho 17 anos de carreira, mais de 14 em comércio exterior, atendimento e logística. Falo português, inglês e espanhol.",
+        "schemaDesc": "Francieli Rosa Franco: atendimento ao cliente, Customer Success, exportação e comércio exterior, Key Account Management e private label. 17 anos de carreira, mais de 14 em comércio exterior, atendimento e logística. Português, inglês e espanhol.",
         "privacyTitle": "Privacidade | Francieli Rosa Franco",
         "privacyDesc": "Como este site trata análise e privacidade.",
         "notFoundTitle": "Página não encontrada | Francieli Rosa Franco",
@@ -834,7 +834,7 @@ class Site:
         L = [
             "# Francieli Rosa Franco",
             "",
-            "> " + "I am " + p["name"] + ". " + 'I am a customer service, Customer Success and international trade professional with 14+ years of experience at Hamburg Süd and Maersk, Portobello Grupo and Mais Trading. I am trilingual in Portuguese, English and Spanish, and I am based in Campinas, São Paulo, Brazil.',
+            "> " + "I am " + p["name"] + ". " + 'I am a customer service, Customer Success and international trade professional with a 17-year career, 14+ years in trade, customer service and logistics, at Hamburg Süd and Maersk, Portobello Grupo and Mais Trading. I am trilingual in Portuguese, English and Spanish, and I am based in Campinas, São Paulo, Brazil.',
             "",
             "I am Francieli Rosa Franco, known as Fran, based in Campinas, São Paulo, Brazil. My headline: " + " | ".join(p["headline"]["en"]) + ".",
             "",
@@ -888,7 +888,7 @@ class Site:
                 L += ["### " + group["name"], ""]
                 L += [f"- {item['year']}: [{item['title']['en']}]({item['url']}) (Source: {item['source']})" for item in group["items"]]
                 L.append("")
-            L += ["## Resumo em português", "", "Sou " + p["name"] + ". " + 'Sou profissional de atendimento ao cliente, Customer Success e comércio exterior, com mais de 14 anos de experiência na Hamburg Süd e Maersk, no Portobello Grupo e na Mais Trading. Sou trilíngue em português, inglês e espanhol, e moro em Campinas, São Paulo.', ""]
+            L += ["## Resumo em português", "", "Sou " + p["name"] + ". " + 'Sou profissional de atendimento ao cliente, Customer Success e comércio exterior, com 17 anos de carreira, mais de 14 em comércio exterior, atendimento e logística, na Hamburg Süd e Maersk, no Portobello Grupo e na Mais Trading. Sou trilíngue em português, inglês e espanhol, e moro em Campinas, São Paulo.', ""]
             for c in self.exp["companies"]:
                 for r in c["roles"]:
                     L.append(f"- {c['name']}: {r['title']['pt-BR']} ({r['when']['pt-BR']})")

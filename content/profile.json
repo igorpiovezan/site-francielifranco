@@ -33,19 +33,19 @@
     "pt-BR": "Quem é Francieli Rosa Franco"
   },
   "lead": {
-    "en": "I am a customer service, Customer Success and international trade professional with 14+ years of experience at Hamburg Süd/Maersk, Portobello Grupo and Mais Trading. I am trilingual in Portuguese, English and Spanish.",
-    "pt-BR": "Sou profissional de Customer Service, Customer Success e comércio exterior, com mais de 14 anos de experiência na Hamburg Süd/Maersk, no Portobello Grupo e na Mais Trading. Sou trilíngue: português, inglês e espanhol."
+    "en": "I am a customer service, Customer Success and international trade professional with a 17-year career, 14+ years in trade, customer service and logistics, at Hamburg Süd/Maersk, Portobello Grupo and Mais Trading. I am trilingual in Portuguese, English and Spanish.",
+    "pt-BR": "Sou profissional de Customer Service, Customer Success e comércio exterior, com 17 anos de carreira, mais de 14 em comércio exterior, atendimento e logística, na Hamburg Süd/Maersk, no Portobello Grupo e na Mais Trading. Sou trilíngue: português, inglês e espanhol."
   },
   "description": {
-    "en": "Francieli Rosa Franco is a customer service, Customer Success and international trade professional with 14+ years of experience at Hamburg Süd and Maersk, Portobello Grupo and Mais Trading. Trilingual in Portuguese, English and Spanish, based in Campinas, São Paulo, Brazil.",
-    "pt-BR": "Francieli Rosa Franco é profissional de atendimento ao cliente, Customer Success e comércio exterior, com mais de 14 anos de experiência na Hamburg Süd e Maersk, no Portobello Grupo e na Mais Trading. Trilíngue em português, inglês e espanhol, mora em Campinas, São Paulo."
+    "en": "Francieli Rosa Franco is a customer service, Customer Success and international trade professional with a 17-year career, 14+ years in trade, customer service and logistics, at Hamburg Süd and Maersk, Portobello Grupo and Mais Trading. Trilingual in Portuguese, English and Spanish, based in Campinas, São Paulo, Brazil.",
+    "pt-BR": "Francieli Rosa Franco é profissional de atendimento ao cliente, Customer Success e comércio exterior, com 17 anos de carreira, mais de 14 em comércio exterior, atendimento e logística, na Hamburg Süd e Maersk, no Portobello Grupo e na Mais Trading. Trilíngue em português, inglês e espanhol, mora em Campinas, São Paulo."
   },
   "proof": [
     {
-      "value": "14+",
+      "value": "17",
       "label": {
-        "en": "years in customer service, trade and logistics",
-        "pt-BR": "anos em atendimento ao cliente, comércio exterior e logística"
+        "en": "year career, 14+ in trade, customer service and logistics",
+        "pt-BR": "anos de carreira, 14+ em comércio exterior, atendimento e logística"
       }
     },
     {
@@ -82,14 +82,15 @@
   ],
   "about": {
     "en": [
-      "I am a customer service, Customer Success and international trade professional, with 14+ years of international experience, at Hamburg Süd/Maersk, Portobello Grupo and Mais Trading. I am trilingual in Portuguese, English and Spanish.",
+      "I am a customer service, Customer Success and international trade professional, with a 17-year career, 14+ years in trade, customer service and logistics, at Hamburg Süd/Maersk, Portobello Grupo and Mais Trading. I am trilingual in Portuguese, English and Spanish.",
       "My highlights:",
-      "• I have 14+ years of experience (Oct 2010 to Apr 2025): almost 8 years at Hamburg Süd/Maersk, 4 at Portobello Grupo and 3 at Mais Trading.",
+      "• I have a 17-year career, 14+ years in trade, customer service and logistics (May 2008 to Apr 2025): almost 8 years at Hamburg Süd/Maersk, 4 at Portobello Grupo and 3 at Mais Trading.",
       "• I have worked globally across all continents: United States and North America, Latin America (LATAM), Europe, Asia and Oceania.",
       "• I have an end-to-end view, from order to delivery (order-to-cash), and experience handling different cargo types: FCL, LCL, dry cargo, refrigerated (reefer) cargo and dangerous goods (IMO).",
       "• I worked with 3 Portobello Grupo brands: Cerâmica Portobello (exports to over 80 countries), Portobello América and Pointer.",
       "• I handled Key Account Management, with emphasis on Floor & Decor, a major US retailer (US Retail), and have deep private label experience across the full lifecycle.",
       "• At Mais Trading, I handled exports from China, India and Brazil to clients worldwide.",
+      "• I exported 6,000+ containers over my career (Portobello Grupo and Mais Trading).",
       "• I was selected among the 30 approved candidates for the Portobello Grupo internship.",
       "• I was responsible for administrative management of 4 units at Interferência Treinamento.",
       "At Hamburg Süd/Maersk, I was a Customer Service Representative for global clients and the focal point for large international accounts. At Portobello Grupo, I was a Trade Export Analyst and the focal point for Floor & Decor. At Mais Trading, I was a Sales Executive, working across sales and operations.",
@@ -103,14 +104,15 @@
       "I am based in Campinas, Brazil. I am open to customer service, customer success, logistics and international trade roles."
     ],
     "pt-BR": [
-      "Sou profissional de Customer Service, Customer Success e comércio exterior, com mais de 14 anos de experiência, na Hamburg Süd/Maersk, no Portobello Grupo e na Mais Trading. Sou trilíngue: português, inglês e espanhol.",
+      "Sou profissional de Customer Service, Customer Success e comércio exterior, com 17 anos de carreira, mais de 14 em comércio exterior, atendimento e logística, na Hamburg Süd/Maersk, no Portobello Grupo e na Mais Trading. Sou trilíngue: português, inglês e espanhol.",
       "Meus destaques:",
-      "• Tenho mais de 14 anos de experiência (out/2010 a abr/2025): quase 8 anos na Hamburg Süd/Maersk, 4 no Portobello Grupo e 3 na Mais Trading.",
+      "• Tenho 17 anos de carreira, mais de 14 em comércio exterior, atendimento e logística (mai/2008 a abr/2025): quase 8 anos na Hamburg Süd/Maersk, 4 no Portobello Grupo e 3 na Mais Trading.",
       "• Atuei globalmente em todos os continentes: Estados Unidos e América do Norte, América Latina (LATAM), Europa, Ásia e Oceania.",
       "• Tenho visão ponta a ponta, do pedido à entrega (order-to-cash), e experiência com diferentes tipos de carga: FCL, LCL, carga seca (dry), refrigerada (reefer) e perigosa (IMO).",
       "• Atuei com 3 marcas do Portobello Grupo: Cerâmica Portobello (exporta para mais de 80 países), Portobello América e Pointer.",
       "• Atuei na gestão de grandes contas (Key Account Management), com destaque para a Floor & Decor, varejista dos EUA (US Retail), e tenho experiência profunda em private label em todo o ciclo de vida.",
       "• Na Mais Trading, atuei com exportações a partir da China, da Índia e do Brasil para clientes em todo o mundo.",
+      "• Exportei mais de 6.000 contêineres na carreira (Portobello Grupo e Mais Trading).",
       "• Fui selecionada entre os 30 aprovados no estágio do Portobello Grupo.",
       "• Fiz a gestão administrativa de 4 unidades na Interferência Treinamento.",
       "Na Hamburg Süd/Maersk, fui Customer Service Representative e focal point de grandes contas internacionais. No Portobello Grupo, fui Trade Export Analyst. Na Mais Trading, fui Executiva de vendas.",

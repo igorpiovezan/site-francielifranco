@@ -2,7 +2,7 @@
 
 Bilingual personal site for Francieli Rosa Franco (English at `/`, Português at `/pt-br/`).
 
-Live: https://saffron-ledger-zfh9.here.now/
+Live: https://francielifranco.com/ (prod). Staging (noindex): see the stack deploy script. Old slug https://saffron-ledger-zfh9.here.now/ redirects to the domain.
 
 Same static-site methodology as igorpiovezan.com: content in `content/*.json`, built by `scripts/build.py`, checked by `scripts/check_site.py` and `scripts/scan_secrets.py`.
 

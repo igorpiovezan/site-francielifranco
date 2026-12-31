@@ -218,8 +218,8 @@ EXTRA_CSS = """
   display: inline-flex; align-items: center; justify-content: center;
   width: 3.2rem; height: 2.75rem;
   font-family: var(--serif); font-weight: 600; letter-spacing: 0.06em;
-  background: #10211e; color: #e2b56a;
-  border: 1px solid rgba(226, 181, 106, 0.5); border-radius: 0.35rem;
+  background: #f3d6df; color: #863650;
+  border: 1px solid rgba(174, 91, 115, 0.5); border-radius: 0.35rem;
 }
 .brand-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
 .brand-row .logo-chip { min-height: 3.4rem; padding: 0.55rem 0.8rem; }
@@ -227,12 +227,12 @@ EXTRA_CSS = """
 .skill-group { margin: 1.2rem 0 0; }
 .skill-group h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
 .steps { display: flex; flex-wrap: wrap; gap: 0.45rem; padding: 0; margin: 1rem 0 0; list-style: none; counter-reset: step; }
-.steps li { counter-increment: step; border: 1px solid rgba(226, 181, 106, 0.45); border-radius: 999px; padding: 0.3rem 0.8rem; background: rgba(246, 241, 231, 0.06); color: #f6f1e7; font-size: 0.92rem; }
+.steps li { counter-increment: step; border: 1px solid rgba(174, 91, 115, 0.45); border-radius: 999px; padding: 0.3rem 0.8rem; background: rgba(255, 251, 252, 0.7); color: #3b1d28; font-size: 0.92rem; }
 @media (min-width: 760px) { .consent p#fran-consent-title { grid-area: title; } }
 .steps li::before { content: counter(step) ". "; color: var(--brass); font-weight: 600; }
 .lang-list { list-style: none; padding: 0; margin: 0.6rem 0 0; display: grid; gap: 0.5rem; }
 .contact-list { list-style: none; padding: 0; margin: 0.6rem 0 0; display: grid; gap: 0.4rem; }
-.project-card { padding: 1.4rem 0; border-top: 1px solid rgba(226, 181, 106, 0.22); }
+.project-card { padding: 1.4rem 0; border-top: 1px solid rgba(174, 91, 115, 0.22); }
 .project-card:first-of-type { border-top: 0; padding-top: 0.4rem; }
 .project-card h3 { margin: 0.7rem 0 0.25rem; }
 .tech-title { margin: 0.4rem 0 0.8rem; }
@@ -254,8 +254,8 @@ EXTRA_CSS = """
   display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem;
   background: #fff; border-radius: 0.45rem;
 }
-.logo-showcase .logo-chip.on-dark, .mention-marks .logo-chip.on-dark { background: #10211e; }
-.logo-showcase .logo-chip.on-dark .mark-name, .mention-marks .logo-chip.on-dark .mark-name { color: #f6f1e7; }
+.logo-showcase .logo-chip.on-dark, .mention-marks .logo-chip.on-dark { background: #6f2f46; }
+.logo-showcase .logo-chip.on-dark .mark-name, .mention-marks .logo-chip.on-dark .mark-name { color: #fff6f8; }
 .logo-showcase .logo-chip .logo, .mention-marks .logo-chip .logo {
   max-height: 3.1rem; max-width: 7.6rem; width: auto; height: auto; object-fit: contain;
 }
@@ -539,8 +539,8 @@ class Site:
             f'<meta name="description" content="{e(desc)}">',
             f'<meta name="author" content="{e(self.profile["name"])}">',
             f'<meta name="robots" content="{robots}">',
-            '<meta name="theme-color" content="#10211e">',
-            '<meta name="color-scheme" content="light dark">',
+            '<meta name="theme-color" content="#f4d5de">',
+            '<meta name="color-scheme" content="light">',
             '<meta name="referrer" content="strict-origin-when-cross-origin">',
             f'<meta property="og:site_name" content="{e(self.profile["name"])}">',
             f'<meta property="og:type" content="{"profile" if home else "website"}">',
@@ -887,7 +887,7 @@ class Site:
     def manifest(self) -> str:
         return json.dumps({
             "name": self.profile["name"], "short_name": "Francieli Franco", "lang": "en", "start_url": "/",
-            "display": "browser", "background_color": "#10211e", "theme_color": "#10211e",
+            "display": "browser", "background_color": "#fdf4f6", "theme_color": "#f4d5de",
             "icons": [{"src": self.assets["icon192"], "sizes": "192x192", "type": "image/png"},
                       {"src": self.assets["icon512"], "sizes": "512x512", "type": "image/png"}],
         }, indent=2, ensure_ascii=False) + "\n"

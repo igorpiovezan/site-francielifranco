@@ -1,4 +1,4 @@
-/* Scroll reveal, a brass cursor, golden liquid-glass light, and an occasional shooting star.
+/* Scroll reveal, a wine-colored cursor, rosé liquid-glass light, and floating rose petals.
    If this file does not run, the page stays visible.
    Reduced motion and coarse pointers never get the cursor or the pointer effects. */
 (function () {
@@ -12,12 +12,14 @@
     fine = false;
   }
   // Logo rows stay expanded: small and moderate sets are shown in full.
-  if (reduce) return;
+  if (reduce) {
+    setupDepth();
+    return;
+  }
 
   var hero = document.querySelector(".hero");
   setupReveal();
   if (hero) {
-    setupSky(hero);
     setupReplay(hero);
   }
   setupDepth();
@@ -318,117 +320,39 @@
     document.documentElement.classList.add("reveal-ready");
   }
 
+  // Decorative rose petals and arcs. All movement is CSS transform and opacity.
   function setupDepth() {
     var hosts = document.querySelectorAll(".hero, .band");
-    var cubes = [];
+    var layers = [];
+    var petals = "";
+    for (var p = 0; p < 8; p++) {
+      petals += '<path d="M300 300 C205 246 188 112 300 38 C412 112 395 246 300 300Z" transform="rotate(' + (p * 45) + ' 300 300)" fill="' +
+        (p % 2 ? "#fff8fa" : "#e8a6b4") + '" fill-opacity="' + (p % 2 ? "0.38" : "0.34") +
+        '" stroke="#a85d73" stroke-opacity="0.38" stroke-width="1.2"/>';
+    }
+    for (var inner = 0; inner < 8; inner++) {
+      petals += '<path d="M300 300 C242 254 238 177 300 126 C362 177 358 254 300 300Z" transform="rotate(' + (inner * 45 + 22.5) +
+        ' 300 300)" fill="#d9899b" fill-opacity="0.12" stroke="#a85d73" stroke-opacity="0.25"/>';
+    }
     for (var i = 0; i < hosts.length; i++) {
       var depth = document.createElement("div");
       depth.className = "depth";
       depth.setAttribute("aria-hidden", "true");
-      var cube = document.createElement("div");
-      cube.className = "depth-cube";
-      for (var face = 0; face < 6; face++) cube.appendChild(document.createElement("span"));
-      depth.appendChild(cube);
+      depth.innerHTML = '<div class="rose-bouquet"><svg class="rose-flower" viewBox="0 0 600 600" focusable="false">' + petals +
+        '<circle cx="300" cy="300" r="286" fill="none" stroke="#a85d73" stroke-opacity="0.2"/></svg></div>' +
+        '<div class="rose-bouquet rose-rings"><span class="rose-orbit"></span><span class="rose-orbit rose-orbit-inner"></span></div>' +
+        '<span class="rose-petal"></span><span class="rose-petal"></span><span class="rose-petal"></span>' +
+        '<span class="rose-petal"></span><span class="rose-petal"></span><span class="rose-petal"></span>';
       hosts[i].appendChild(depth);
-      cubes.push(cube);
+      layers.push(depth);
     }
     document.addEventListener("visibilitychange", function () {
       var state = document.hidden ? "paused" : "running";
-      for (var c = 0; c < cubes.length; c++) cubes[c].style.animationPlayState = state;
-    });
-  }
-
-  // Gold shooting star drawn as inline SVG (vector, crisp at any DPR) and moved only by a CSS
-  // transform/opacity animation on the compositor. Pattern: the original site star and Magic UI Meteors (MIT).
-  function setupSky(host) {
-    var layer = document.createElement("div");
-    layer.className = "sky";
-    layer.setAttribute("aria-hidden", "true");
-    host.appendChild(layer);
-    var uid = 0, timer = 0, current = null, wait = 0;
-
-    function svg(len, tall, id) {
-      var cy = tall / 2, head = len - tall * 0.42, r = tall * 0.4, core = tall > 50 ? 2.6 : 2.1;
-      return '<svg viewBox="0 0 ' + len + ' ' + tall + '" width="' + len + '" height="' + tall + '">' +
-        '<defs>' +
-        '<linearGradient id="mt' + id + '" x1="0" y1="0" x2="1" y2="0">' +
-        '<stop offset="0" stop-color="#e2b56a" stop-opacity="0"/>' +
-        '<stop offset="0.45" stop-color="#e2b56a" stop-opacity="0.5"/>' +
-        '<stop offset="0.8" stop-color="#e2b56a" stop-opacity="0.85"/>' +
-        '<stop offset="1" stop-color="#fff1d2" stop-opacity="1"/></linearGradient>' +
-        '<linearGradient id="mg' + id + '" x1="0" y1="0" x2="1" y2="0">' +
-        '<stop offset="0.2" stop-color="#e2b56a" stop-opacity="0"/>' +
-        '<stop offset="1" stop-color="#e2b56a" stop-opacity="0.38"/></linearGradient>' +
-        '<radialGradient id="mh' + id + '">' +
-        '<stop offset="0" stop-color="#fff8e8" stop-opacity="1"/>' +
-        '<stop offset="0.22" stop-color="#ffe9bf" stop-opacity="0.85"/>' +
-        '<stop offset="0.5" stop-color="#e2b56a" stop-opacity="0.42"/>' +
-        '<stop offset="1" stop-color="#e2b56a" stop-opacity="0"/></radialGradient>' +
-        '</defs>' +
-        '<polygon points="0,' + cy + ' ' + head + ',' + (cy - tall * 0.075) + ' ' + head + ',' + (cy + tall * 0.075) + '" fill="url(#mg' + id + ')"/>' +
-        '<polygon points="0,' + cy + ' ' + head + ',' + (cy - core) + ' ' + head + ',' + (cy + core) + '" fill="url(#mt' + id + ')"/>' +
-        '<circle cx="' + head + '" cy="' + cy + '" r="' + r + '" fill="url(#mh' + id + ')"/>' +
-        '<circle cx="' + head + '" cy="' + cy + '" r="' + (core * 1.25) + '" fill="#fff8e8"/>' +
-        '</svg>';
-    }
-
-    function spawn() {
-      if (current || document.hidden) return;
-      var r = Math.random;
-      var W = host.clientWidth, H = host.clientHeight;
-      var mobile = W < 800;
-      var run = W * (mobile ? 0.75 + r() * 0.3 : 0.65 + r() * 0.25);
-      var top = 6, bottom = H * (mobile ? 0.85 : 0.8);
-      var angle = Math.min(18 + r() * 14, Math.atan((bottom - top - 40) / run) * 180 / Math.PI);
-      angle = Math.max(angle, 8);
-      var drop = run * Math.tan(angle * Math.PI / 180);
-      var sx = -run * 0.15 + r() * Math.max(0, W + run * 0.3 - run);
-      var y0 = top + r() * Math.max(0, bottom - top - drop);
-      var len = Math.round(run * (0.55 + r() * 0.2));
-      var tall = mobile ? 44 : 60;
-      var el = document.createElement("div");
-      el.className = "meteor";
-      el.style.width = len + "px";
-      el.style.height = tall + "px";
-      el.style.top = Math.round(y0 - tall / 2) + "px";
-      el.style.setProperty("--mx0", Math.round(sx - len) + "px");
-      el.style.setProperty("--my0", "0px");
-      el.style.setProperty("--mx1", Math.round(sx + run) + "px");
-      el.style.setProperty("--my1", Math.round(drop) + "px");
-      el.style.setProperty("--mang", angle.toFixed(2) + "deg");
-      el.style.setProperty("--mdur", Math.round(1100 + r() * 500) + "ms");
-      el.innerHTML = svg(len, tall, ++uid);
-      current = el;
-      el.addEventListener("animationend", function () {
-        if (el.parentNode) el.parentNode.removeChild(el);
-        if (current === el) current = null;
-        later(6000 + Math.random() * 4000);
-      });
-      layer.appendChild(el);
-    }
-
-    function later(ms) {
-      wait = ms;
-      window.clearTimeout(timer);
-      timer = window.setTimeout(function () { timer = 0; spawn(); }, ms);
-    }
-
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) {
-        if (timer) { window.clearTimeout(timer); timer = 0; }
-        if (current) current.style.animationPlayState = "paused";
-      } else {
-        if (current) current.style.animationPlayState = "running";
-        else if (!timer) later(Math.max(300, wait));
+      for (var c = 0; c < layers.length; c++) {
+        var items = layers[c].querySelectorAll(".rose-flower, .rose-orbit, .rose-petal");
+        for (var j = 0; j < items.length; j++) items[j].style.animationPlayState = state;
       }
     });
-
-    later(1200 + Math.random() * 800);
-    host.replayMeteor = function () {
-      if (current) return;
-      window.clearTimeout(timer);
-      spawn();
-    };
   }
 
   function setupReplay(host) {
@@ -447,7 +371,6 @@
           continue;
         }
       }
-      if (host.replayMeteor) host.replayMeteor();
     });
   }
 
@@ -636,7 +559,7 @@
       "  float specTight = pow(ndh, 64.0) * (1.0 - uPortrait);",
       "  float specWide = pow(ndh, 8.0);",
       "  float opd = exp(-sheenD * 2.4) * 22.0 + uTime * 0.55;",
-      "  vec3 film = vec3(0.5 + 0.5 * cos(opd * 1.15), 0.5 + 0.5 * cos(opd * 0.92 + 0.7), 0.5 + 0.5 * cos(opd * 1.55 + 1.8));",
+      "  vec3 film = vec3(0.88 + 0.10 * cos(opd * 1.15), 0.66 + 0.10 * cos(opd * 0.92 + 0.7), 0.73 + 0.10 * cos(opd * 1.55 + 1.8));",
       "  film.g *= 0.82;",
       "  film.b *= 0.28;",
       "  float w1 = sin(sdBent * 28.0 - uTime * 0.65 + sin(p.x * 6.0 + uTime * 0.2) * 1.3);",
@@ -645,14 +568,14 @@
       "  caustic *= 1.0 - uPortrait * 0.75;",
       "  float rings = smoothstep(0.55, 0.92, 0.5 + 0.5 * cos(sheenD * 42.0 - uTime * 0.9));",
       "  rings *= sheet * (1.0 - uPortrait);",
-      "  vec3 deep = vec3(0.62, 0.38, 0.10);",
-      "  vec3 brass = vec3(0.886, 0.710, 0.416);",
-      "  vec3 cream = vec3(0.98, 0.86, 0.52);",
+      "  vec3 deep = vec3(0.557, 0.231, 0.333);",
+      "  vec3 brass = vec3(0.910, 0.651, 0.706);",
+      "  vec3 cream = vec3(0.99, 0.90, 0.93);",
       "  vec3 col = brass * (0.55 + pool * 0.45);",
       "  col = mix(col, deep, clamp(rimLight, 0.0, 1.0) * 0.55);",
       "  col = mix(col, film, clamp(sheet, 0.0, 1.0) * 0.42);",
       "  col = mix(col, cream, clamp(specTight * 0.7 + specWide * 0.18 + caustic * 0.35 + rings * 0.4 + lens * 0.28, 0.0, 0.72));",
-      "  col = min(col, vec3(0.98, 0.86, 0.55));",
+      "  col = min(col, vec3(0.99, 0.90, 0.93));",
       "  float alpha = pool * 0.62 + sheet * 0.34 + rimLight * 0.5 + specTight * 0.16;",
       "  alpha += specWide * 0.1 + caustic * 0.22 + lens * 0.24 + edgeLit * 0.3 + rings * 0.28;",
       "  alpha *= uStrength * mix(1.0, 0.28, uPortrait);",
@@ -765,9 +688,9 @@
         var specTight = Math.pow(ndh, 64) * (1 - portrait);
         var specWide = Math.pow(ndh, 8);
         var opd = Math.exp(-sheenD * 2.4) * 22 + time * 0.55;
-        var filmR = 0.5 + 0.5 * Math.cos(opd * 1.15);
-        var filmG = (0.5 + 0.5 * Math.cos(opd * 0.92 + 0.7)) * 0.82;
-        var filmB = (0.5 + 0.5 * Math.cos(opd * 1.55 + 1.8)) * 0.28;
+        var filmR = 0.88 + 0.10 * Math.cos(opd * 1.15);
+        var filmG = 0.66 + 0.10 * Math.cos(opd * 0.92 + 0.7);
+        var filmB = 0.73 + 0.10 * Math.cos(opd * 1.55 + 1.8);
         var w1 = Math.sin(sdBent * 28 - time * 0.65 + Math.sin(px * 6 + time * 0.2) * 1.3);
         var w2 = Math.sin(bentx * 11 + benty * -8 + sd * 6 + time * 0.4);
         var caustic = Math.pow(Math.max(0, w1 * w2), 1.15) * Math.exp(-sd * 1.35);
@@ -781,21 +704,21 @@
         if (filmMix > 1) filmMix = 1;
         var rimMix = rimLight * 0.55;
         if (rimMix > 1) rimMix = 1;
-        var br = 0.886 * (0.55 + pool * 0.45);
-        var bgc = 0.710 * (0.55 + pool * 0.45);
-        var bb = 0.416 * (0.55 + pool * 0.45);
-        var r = br * (1 - rimMix) + 0.62 * rimMix;
-        var g = bgc * (1 - rimMix) + 0.38 * rimMix;
-        var b = bb * (1 - rimMix) + 0.10 * rimMix;
+        var br = 0.910 * (0.55 + pool * 0.45);
+        var bgc = 0.651 * (0.55 + pool * 0.45);
+        var bb = 0.706 * (0.55 + pool * 0.45);
+        var r = br * (1 - rimMix) + 0.557 * rimMix;
+        var g = bgc * (1 - rimMix) + 0.231 * rimMix;
+        var b = bb * (1 - rimMix) + 0.333 * rimMix;
         r = r * (1 - filmMix) + filmR * filmMix;
         g = g * (1 - filmMix) + filmG * filmMix;
         b = b * (1 - filmMix) + filmB * filmMix;
-        r = r * (1 - mixSpec) + 0.98 * mixSpec;
-        g = g * (1 - mixSpec) + 0.86 * mixSpec;
-        b = b * (1 - mixSpec) + 0.52 * mixSpec;
-        if (r > 0.98) r = 0.98;
-        if (g > 0.86) g = 0.86;
-        if (b > 0.55) b = 0.55;
+        r = r * (1 - mixSpec) + 0.99 * mixSpec;
+        g = g * (1 - mixSpec) + 0.90 * mixSpec;
+        b = b * (1 - mixSpec) + 0.93 * mixSpec;
+        if (r > 0.99) r = 0.98;
+        if (g > 0.90) g = 0.86;
+        if (b > 0.93) b = 0.55;
         var alpha = pool * 0.62 + sheet * 0.34 + rimLight * 0.5 + specTight * 0.16;
         alpha += specWide * 0.1 + caustic * 0.22 + lens * 0.24 + edgeLit * 0.3 + rings * 0.28;
         alpha *= gain;

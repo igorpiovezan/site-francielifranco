@@ -45,21 +45,38 @@
       "value": "14+",
       "label": {
         "en": "years in customer service, trade and logistics",
-        "pt-BR": "anos em atendimento, comex e logística"
+        "pt-BR": "anos em atendimento ao cliente, comércio exterior e logística"
       }
     },
     {
-      "value": "3",
+      "value": {
+        "en": "6,000+",
+        "pt-BR": "6.000+"
+      },
       "label": {
-        "en": "languages: Portuguese, English, Spanish",
-        "pt-BR": "idiomas: português, inglês e espanhol"
+        "en": "containers exported over my career (Portobello Grupo and Mais Trading)",
+        "pt-BR": "contêineres exportados na carreira (Portobello Grupo e Mais Trading)"
       }
     },
     {
-      "value": "3",
+      "value": "300+",
       "label": {
-        "en": "Portobello Grupo brands served",
-        "pt-BR": "marcas do Portobello Grupo atendidas"
+        "en": "clients and shipments per month (Hamburg Süd)",
+        "pt-BR": "clientes e embarques por mês (Hamburg Süd)"
+      }
+    },
+    {
+      "value": "40+",
+      "label": {
+        "en": "countries and clients served (Mais Trading)",
+        "pt-BR": "países e clientes atendidos (Mais Trading)"
+      }
+    },
+    {
+      "value": "100+",
+      "label": {
+        "en": "private label SKUs (Floor & Decor, USA)",
+        "pt-BR": "SKUs em private label (Floor & Decor, EUA)"
       }
     }
   ],

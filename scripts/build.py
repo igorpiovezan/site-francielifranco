@@ -668,7 +668,7 @@ class Site:
             f'{self.cv_links(lang)}'
             "</p></div>"
             f'<ul class="proof" aria-label="{e(ui["pillarsTitle"])}">' + "".join(
-                f'<li><strong>{e(x["value"])}</strong><span>{e(t(x["label"], lang))}</span></li>' for x in p["proof"]) + "</ul>"
+                f'<li><strong>{e(t(x["value"], lang) if isinstance(x["value"], dict) else x["value"])}</strong><span>{e(t(x["label"], lang))}</span></li>' for x in p["proof"]) + "</ul>"
             "</div>"
             f'<div class="wrap hero-context"><button type="button" class="replay">{e(ui["replay"])}</button></div></section>'
         )

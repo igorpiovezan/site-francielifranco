@@ -159,7 +159,7 @@ main h3 {
   grid-template-columns: minmax(0, 1.35fr) minmax(15.5rem, 0.7fr);
   grid-template-areas:
     "copy portrait"
-    "proof portrait";
+    "proof proof";
   gap: 1.4rem 2.5rem;
   align-items: end;
 }
@@ -354,7 +354,7 @@ h1 { margin: 0; font-size: clamp(2.4rem, 6vw, 4.4rem); }
 
 .proof {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1px;
   margin: 0.4rem 0 0;
   padding: 0;
@@ -1397,6 +1397,12 @@ figure.photo { margin: 0; }
   line-height: 1.4;
 }
 
+@media (min-width: 801px) and (max-width: 1050px) {
+  .proof { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .proof li { grid-column: span 2; }
+  .proof li:nth-child(n + 4) { grid-column: span 3; }
+}
+
 @media (max-width: 1180px) {
   .nav {
     flex-wrap: wrap;
@@ -1454,7 +1460,8 @@ figure.photo { margin: 0; }
   .tech-card.has-catalog { grid-column: 1 / -1; }
   .video-facade.has-still { flex-direction: column; }
   .video-facade.has-still .still-media { width: 100%; }
-  .proof { grid-template-columns: 1fr; }
+  .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .proof li:first-child { grid-column: 1 / -1; }
 }
 
 @media (max-width: 360px) {
@@ -1591,6 +1598,8 @@ figure.photo { margin: 0; }
   .proof li:nth-child(3) span { animation-delay: 3.4s; }
   .proof li:nth-child(4) strong,
   .proof li:nth-child(4) span { animation-delay: 3.62s; }
+  .proof li:nth-child(5) strong,
+  .proof li:nth-child(5) span { animation-delay: 3.84s; }
 
   .proof li::after {
     content: "";
@@ -1608,6 +1617,7 @@ figure.photo { margin: 0; }
   .proof li:nth-child(2)::after { animation-delay: 3.18s; }
   .proof li:nth-child(3)::after { animation-delay: 3.4s; }
   .proof li:nth-child(4)::after { animation-delay: 3.62s; }
+  .proof li:nth-child(5)::after { animation-delay: 3.84s; }
 
   .portrait.is-photo {
     animation: frame-in 1.6s var(--ease) 0.45s both, halo 2.4s var(--ease) 1.7s both;

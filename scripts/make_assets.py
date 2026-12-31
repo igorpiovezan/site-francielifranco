@@ -73,7 +73,7 @@ def icon(size):
     d = ImageDraw.Draw(image)
     m = int(size * 0.08)
     d.rounded_rectangle((m, m, size - m, size - m), radius=int(size * 0.12), outline=(142, 59, 85), width=max(2, size // 32))
-    d.text((size / 2, size * 0.55), "FF", font=font(SERIF, int(size * 0.30)), fill=(142, 59, 85), anchor="mm")
+    d.text((size / 2, size * 0.55), "FF", font=font(SERIF, int(size * 0.45)), fill=(142, 59, 85), anchor="mm")
     return image
 
 

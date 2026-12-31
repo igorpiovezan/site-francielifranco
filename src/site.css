@@ -195,6 +195,13 @@ h1 { margin: 0; font-size: clamp(2.4rem, 6vw, 4.4rem); }
 }
 
 .name-line { display: block; }
+.hero .nickname {
+  font-weight: 400;
+  font-size: 0.55em;
+  letter-spacing: -0.01em;
+  color: var(--wine);
+  white-space: nowrap;
+}
 
 .lede, .headline { max-width: 42rem; }
 

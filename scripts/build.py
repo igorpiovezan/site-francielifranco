@@ -656,7 +656,7 @@ class Site:
             f'<figcaption>{e(p["name"])}</figcaption></figure>'
             '<div class="hero-copy">'
             f'<p class="kicker">{e(t(p["kicker"], lang))}</p>'
-            '<h1><span class="name-line">Francieli Rosa</span> <span class="name-line">Franco</span></h1>'
+            '<h1><span class="name-line">Francieli Rosa</span> <span class="name-line">Franco <span class="nickname">(Fran)</span></span></h1>'
             f'<p class="hero-headline">{headline}</p>'
             f'<p class="who-q">{e(t(p["whoQuestion"], lang))}</p>'
             f'<p class="who">{e(t(p["lead"], lang))}</p>'
@@ -836,7 +836,7 @@ class Site:
             "",
             "> " + "I am " + p["name"] + ". " + 'I am a customer service, Customer Success and international trade professional with 14+ years of experience at Hamburg Süd and Maersk, Portobello Grupo and Mais Trading. I am trilingual in Portuguese, English and Spanish, and I am based in Campinas, São Paulo, Brazil.',
             "",
-            "I am Francieli Rosa Franco (Fran), based in Campinas, São Paulo, Brazil. My headline: " + " | ".join(p["headline"]["en"]) + ".",
+            "I am Francieli Rosa Franco, known as Fran, based in Campinas, São Paulo, Brazil. My headline: " + " | ".join(p["headline"]["en"]) + ".",
             "",
             "## Key facts",
             "",

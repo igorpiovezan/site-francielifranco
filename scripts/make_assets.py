@@ -69,18 +69,12 @@ def og():
 
 
 def icon(size):
-    # Pixel-aligned FF monogram, crisp at browser tab sizes.
-    wine = (142, 59, 85)
-    rose = (244, 213, 222)
-    unit = 16
-    mask = Image.new("1", (unit, unit), 0)
-    d = ImageDraw.Draw(mask)
-    for x in (1, 9):
-        d.rectangle((x, 2, x + 1, 13), fill=1)       # stem
-        d.rectangle((x, 2, x + 5, 3), fill=1)        # top
-        d.rectangle((x, 7, x + 4, 8), fill=1)        # middle
-    mask = mask.convert("L").resize((size, size), Image.Resampling.NEAREST if size % unit == 0 else Image.Resampling.LANCZOS)
-    return Image.composite(Image.new("RGB", (size, size), rose), Image.new("RGB", (size, size), wine), mask)
+    image = Image.new("RGB", (size, size), (253, 244, 246))  # #fdf4f6
+    d = ImageDraw.Draw(image)
+    m = int(size * 0.08)
+    d.rounded_rectangle((m, m, size - m, size - m), radius=int(size * 0.12), outline=(142, 59, 85), width=max(2, size // 32))
+    d.text((size / 2, size * 0.55), "FF", font=font(SERIF, int(size * 0.45)), fill=(142, 59, 85), anchor="mm")
+    return image
 
 
 def main():
@@ -91,8 +85,7 @@ def main():
     icon(180).save(ASSETS / "apple-touch-icon.png", "PNG", optimize=True)
     icon(192).save(ASSETS / "icon-192.png", "PNG", optimize=True)
     icon(512).save(ASSETS / "icon-512.png", "PNG", optimize=True)
-    icon(48).save(ASSETS / "favicon.ico", format="ICO", sizes=[(16, 16), (32, 32), (48, 48)],
-                  append_images=[icon(16), icon(32)])
+    icon(64).save(ASSETS / "favicon.ico", format="ICO", sizes=[(16, 16), (32, 32), (48, 48)])
     print("assets written")
 
 

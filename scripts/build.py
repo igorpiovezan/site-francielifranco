@@ -485,7 +485,7 @@ class Site:
             "email": "mailto:" + self.site["email"],
             "telephone": self.site["phone"],
             "sameAs": [self.site["linkedin"]],
-            "address": {"@type": "PostalAddress", "addressLocality": "Campinas", "addressRegion": "São Paulo", "addressCountry": "BR"},
+            "address": {"@type": "PostalAddress", "addressLocality": "São Paulo", "addressRegion": "São Paulo", "addressCountry": "BR"},
             "knowsLanguage": p["knowsLanguage"],
             "knowsAbout": [s for g in self.bg["skills"] for s in g["items"][lang]],
             "alumniOf": [
@@ -834,9 +834,9 @@ class Site:
         L = [
             "# Francieli Rosa Franco",
             "",
-            "> " + "I am " + p["name"] + ". " + 'I am a customer service, Customer Success and international trade professional with a 17-year career, 14+ years in trade, customer service and logistics, at Hamburg Süd and Maersk, Portobello Grupo and Mais Trading. I am trilingual in Portuguese, English and Spanish, and I am based in Campinas, São Paulo, Brazil.',
+            "> " + "I am " + p["name"] + ". " + 'I am a customer service, Customer Success and international trade professional with a 17-year career, 14+ years in trade, customer service and logistics, at Hamburg Süd and Maersk, Portobello Grupo and Mais Trading. I am trilingual in Portuguese, English and Spanish, and I am based in São Paulo, Brazil.',
             "",
-            "I am Francieli Rosa Franco, known as Fran, based in Campinas, São Paulo, Brazil. My headline: " + " | ".join(p["headline"]["en"]) + ".",
+            "I am Francieli Rosa Franco, known as Fran, based in São Paulo, Brazil. My headline: " + " | ".join(p["headline"]["en"]) + ".",
             "",
             "## Key facts",
             "",
@@ -888,7 +888,7 @@ class Site:
                 L += ["### " + group["name"], ""]
                 L += [f"- {item['year']}: [{item['title']['en']}]({item['url']}) (Source: {item['source']})" for item in group["items"]]
                 L.append("")
-            L += ["## Resumo em português", "", "Sou " + p["name"] + ". " + 'Sou profissional de atendimento ao cliente, Customer Success e comércio exterior, com 17 anos de carreira, mais de 14 em comércio exterior, atendimento e logística, na Hamburg Süd e Maersk, no Portobello Grupo e na Mais Trading. Sou trilíngue em português, inglês e espanhol, e moro em Campinas, São Paulo.', ""]
+            L += ["## Resumo em português", "", "Sou " + p["name"] + ". " + 'Sou profissional de atendimento ao cliente, Customer Success e comércio exterior, com 17 anos de carreira, mais de 14 em comércio exterior, atendimento e logística, na Hamburg Süd e Maersk, no Portobello Grupo e na Mais Trading. Sou trilíngue em português, inglês e espanhol, e moro em São Paulo, Brasil.', ""]
             for c in self.exp["companies"]:
                 for r in c["roles"]:
                     L.append(f"- {c['name']}: {r['title']['pt-BR']} ({r['when']['pt-BR']})")

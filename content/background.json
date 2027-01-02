@@ -544,5 +544,15 @@
         "pt-BR": "Ferramentas de Inteligência Artificial (IA)"
       }
     }
+  ],
+  "events": [
+    {
+      "pt-BR": "Participei de 6 edições do AWS re:Invent, em Las Vegas, apoiando Igor Piovezan, CTO da Segware, e ampliei meus conhecimentos sobre o mercado de computação em nuvem e inteligência artificial.",
+      "en": "I attended 6 editions of AWS re:Invent in Las Vegas, supporting Igor Piovezan, CTO of Segware, and built my knowledge of the cloud computing and artificial intelligence market."
+    },
+    {
+      "pt-BR": "Na ISC Brasil e na Exposec, em São Paulo, ampliei meus conhecimentos sobre o mercado de hardware e software SaaS para segurança eletrônica, videomonitoramento e portaria remota.",
+      "en": "At ISC Brasil and Exposec in São Paulo, I built my knowledge of the hardware and SaaS software market for electronic security, video monitoring and remote concierge."
+    }
   ]
 }

@@ -731,7 +731,7 @@ class Site:
             f'<li><strong>{e(t(x["name"], lang))}</strong>: {e(t(x["level"], lang))}'
             + (f'. {e(t(x["note"], lang))}.' if t(x["note"], lang) else "") + "</li>" for x in self.bg["languages"]) + "</ul>"
         background = (f'<section class="band" id="background"><div class="wrap">{self.h2("06", ui["backgroundTitle"])}'
-                      f'<h3>{e(ui["education"])}</h3>{schools}<h3>{e(ui["languages"])}</h3><p>{"I speak these languages:" if lang == "en" else "Falo estes idiomas:"}</p>{langs}</div></section>')
+                      f'<h3>{e(ui["education"])}</h3>{schools}<h3>{e(ui["languages"])}</h3><p>{"I speak these languages:" if lang == "en" else "Falo estes idiomas:"}</p>{langs}<h3>{"Trade shows and events" if lang == "en" else "Feiras e eventos"}</h3><ul>' + ''.join(f'<li>{e(t(x, lang))}</li>' for x in self.bg.get('events', [])) + '</ul></div></section>')
         def show_group(title: str, items: list) -> str:
             chips = []
             for item in items:

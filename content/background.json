@@ -20,8 +20,8 @@
         "estacio"
       ],
       "degree": {
-        "en": "I studied for a Technology Degree in International Trade (Tecnólogo em Comércio Exterior)",
-        "pt-BR": "Cursei Tecnólogo em Comércio Exterior"
+        "en": "I earned a Bachelor's degree (Technologist) in International Trade (Tecnólogo em Comércio Exterior)",
+        "pt-BR": "Cursei a Graduação Tecnológica em Comércio Exterior (nível superior)"
       },
       "when": {
         "en": "Mar 2015 to Sep 2017",
@@ -385,7 +385,7 @@
           "OTIF",
           "Microsoft Excel",
           "Microsoft Outlook",
-          "Microsoft Office",
+          "Microsoft Office (since the start of my career, in 2008)",
           "Artificial Intelligence (AI) tools"
         ],
         "pt-BR": [
@@ -404,7 +404,7 @@
           "OTIF",
           "Microsoft Excel",
           "Microsoft Outlook",
-          "Pacote Office",
+          "Pacote Office (desde o início da carreira, em 2008)",
           "ferramentas de Inteligência Artificial (IA)"
         ]
       }
